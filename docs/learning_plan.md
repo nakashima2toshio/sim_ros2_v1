@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| Version | 2.0（2026-10-04 全面改訂） |
+| Version | 2.1（2026-12-31 更新。2026-10-04 に全面改訂） |
 | 対象 | ROS 2 **Jazzy Jalisco** / Gazebo **Harmonic** |
 | 実装言語 | **Python（rclpy）のみ** |
 | 実行環境 | [セットアップガイド](setup_guide.md) の Docker 環境（学習準備 STEP 1〜5 の完了が前提） |
@@ -412,7 +412,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | なし。`/spawn`（サービス）・`background_r`（パラメータ）・`/turtle1/rotate_absolute`（アクション）を呼ぶ |
 | 学ぶ技術 | `ros2 service call` / `ros2 param get/set/dump` / `ros2 action send_goal --feedback` |
 | 到達確認 | 「なぜ回転はアクションで、出現はサービスなのか」を説明できる |
-| つまずきどころ | パラメータを変えても背景色が変わらない → `/clear` サービスを呼ぶ必要がある |
+| つまずきどころ | `ros2 param set` で変えた背景色は、turtlesim を再起動すると元に戻る → `param dump` で保存し、`--params-file` で渡す |
 | 参考 | `turtlesim`。判断基準は [`ros2_essentials.md` 2 章](ros2_essentials.md#2-通信-4-方式の使い分け) |
 
 #### P04 launch・ログ・bag の操作 ★1
@@ -947,3 +947,4 @@ S1 で CLI に慣れておくのはこのためである。
 |---|---|---|
 | 2026-08-04 | 1.0 | 初版。公式チュートリアルの順序に沿った 6 ステージ・19 章構成 |
 | 2026-10-04 | 2.0 | **全面改訂。** 技術を洗い出して重要度・使用頻度・難易度で評価し直し、演習プログラム 28 本に再構成。QoS・名前空間・Executor・ライフサイクル・シミュレーション時間・カメラ画像処理・ros2_control・Nav2 Python API を独立した演習として追加。章番号を L01〜L19 から P01〜P28 に変更。Jazzy 固有の注意点（TwistStamped）を原本ソースで確認して明記 |
+| 2026-12-31 | 2.1 | P03 のつまずきどころを訂正。「背景色は `/clear` を呼ぶまで変わらない」は現在の turtlesim（1.8.4）に当てはまらないため、再起動すると値が元に戻る点に差し替え |
