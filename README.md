@@ -22,7 +22,7 @@
 1. [README.md](README.md) — プロジェクトの全体像（本書）
 2. [docs/setup_guide.md](docs/setup_guide.md) — **環境構築の手順**（セットアップガイド）
 3. [docs/learning_plan.md](docs/learning_plan.md) — **学習計画**（技術の評価・演習の一覧と詳細）
-4. [lessons/README.md](lessons/README.md) — **演習の手順書**（[P01](lessons/P01_observe_nodes.md)・[P02](lessons/P02_topics_and_messages.md)）
+4. [lessons/README.md](lessons/README.md) — **演習の手順書**（[P01](lessons/P01_observe_nodes.md)・[P02](lessons/P02_topics_and_messages.md)・[P03](lessons/P03_services_params_actions.md)）
 5. [docs/ros2_tutorial_index.md](docs/ros2_tutorial_index.md) — 公式チュートリアルの索引
 6. [docs/ros2_essentials.md](docs/ros2_essentials.md) — ROS 2 の要点
 7. [docs/dev_workflow.md](docs/dev_workflow.md) — 日常の開発ワークフロー
@@ -198,7 +198,7 @@ style App fill:#1a1a1a,stroke:#fff,color:#fff
 |:-:|:-:|---|:-:|:-:|---|:-:|
 | 1 | P01 | 環境確認とノードの観察 | 1 | 2h | （コードなし）turtlesim を起動し、ノード構成を観察する | [✅](lessons/P01_observe_nodes.md) |
 | 2 | P02 | トピックとメッセージ型の操作 | 1 | 2h | （コードなし）CLI でトピックを送受信し、型を調べる | [✅](lessons/P02_topics_and_messages.md) |
-| 3 | P03 | サービス・パラメータ・アクションの操作 | 1 | 3h | （コードなし）3 方式を CLI で呼び分ける | 🔲 |
+| 3 | P03 | サービス・パラメータ・アクションの操作 | 1 | 3h | （コードなし）3 方式を CLI で呼び分ける | [✅](lessons/P03_services_params_actions.md) |
 | 4 | P04 | launch・ログ・bag の操作 | 1 | 2h | （コードなし）記録した動きを再生する | 🔲 |
 | 5 | P05 | パッケージの作成とビルド | 2 | 2h | `sim_nodes_py` パッケージ（空のノード） | 🔲 |
 | 6 | P06 | パブリッシャ・サブスクライバ・タイマ | 2 | 3h | 亀を円運動させるノード ＋ 位置を読むノード | 🔲 |
@@ -442,7 +442,7 @@ sim_ros2_v1/
 | 環境構築（STEP 1〜5） | 手順とファイルは完成。実機（macOS Apple Silicon）でビルド・起動・`ros2 doctor` まで確認済み |
 | GUI 表示 | 画面を出す仕組み（Xvfb・x11vnc・noVNC）の起動は実機で確認済み。turtlesim の表示は確認中 |
 | 学習計画 | 全 28 演習の一覧と詳細が完成（[docs/learning_plan.md](docs/learning_plan.md)） |
-| 手順書 | P01・P02 を作成済み（[lessons/](lessons/README.md)） |
+| 手順書 | P01〜P03 を作成済み（[lessons/](lessons/README.md)） |
 | 自作パッケージ | 未着手（P05 から作り始める） |
 | 環境への追加が必要なもの | P22 の `cv_bridge`、P23 の ros2_control 一式（[学習計画 7 章](docs/learning_plan.md#7-学習環境への追加が必要なもの)） |
 
@@ -473,3 +473,4 @@ sim_ros2_v1/
 | 2026-10-08 | **README をプロジェクト全体の入口として一から作り直した。** 目的・学習方針・目標と成果（ステージごとの到達目標と成果物）・学習の目次（全 28 演習）・実施手順・環境の要点・現在の状況をまとめた。それまでの環境構築の詳細（STEP 1〜5）は [docs/setup_guide.md](docs/setup_guide.md) に移した。変更の経緯の詳細は同書の変更履歴にある |
 | 2026-11-27 | 同日に入れた「見出しへの英数字 ID の埋め込み」を取り消し、リンクを GitHub の形に戻した。PyCharm のプレビューで別ファイルの見出しへ飛べないのは PyCharm 側のバグで、ID を埋め込むと PyCharm での ID がかえって合わなくなるため。回避方法は [トラブルシューティング 3.5](docs/troubleshooting.md#35-pycharm-のプレビューで別ファイルの見出しへジャンプしない) |
 | 2026-12-31 | P02 の手順書 [lessons/P02_topics_and_messages.md](lessons/P02_topics_and_messages.md) を追加し、演習一覧と現在の状況を更新 |
+| 2026-12-31 | P03 の手順書 [lessons/P03_services_params_actions.md](lessons/P03_services_params_actions.md) を追加。学習計画の P03 のつまずきどころ（背景色と `/clear`）を実機の結果に合わせて訂正 |
