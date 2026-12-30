@@ -1,6 +1,6 @@
 # Python 単体テスト ドキュメント フォーマット仕様書
 
-**Version 1.1** | 最終更新: 2026-06-11
+**Version 2.0** | 最終更新: 2026-12-31
 
 ---
 
@@ -142,7 +142,7 @@
 | テスト対象クラス | `ClassName` |
 | テスト対象メソッド | `method_a()`, `method_b()`, ... |
 | テストフレームワーク | pytest + unittest.mock |
-| 関連ファイル | `module_name.py`, `schemas.py`, `config.py` |
+| 関連ファイル | `module_name.py`, `package.xml`, `setup.py` |
 
 ### テスト方針
 
@@ -188,16 +188,15 @@
 | 処理B | `module_b.py` | ModuleBの責務 |
 ```
 
-**具体例（Plannerテスト）**:
+**具体例（battery_logic のテスト）**:
 
 ```markdown
 ### 1.2 テスト対象外
 
 | 対象外の処理 | 責務を持つモジュール | 理由 |
 |-------------|-------------------|------|
-| `rag_search` の実行 | `executor.py` | Executorの責務 |
-| Qdrantへの検索リクエスト | `qdrant_service.py` | RAGSearchToolの責務 |
-| 回答文の生成 | `reasoning_tool.py` | ReasoningToolの責務 |
+| トピックの送受信 | `battery_monitor.py` | 結合テスト（launch_testing）で確かめる |
+| 電圧の測定 | ドライバ | このパッケージの外 |
 ```
 
 ### 4.3 責務境界図（Mermaid）
@@ -227,32 +226,21 @@ flowchart LR
 ```
 ```
 
-**具体例（Plannerテスト）**:
+**具体例（battery_logic のテスト）**:
 
 ```mermaid
 flowchart LR
-    subgraph SCOPE["テストスコープ: Planner"]
-        CP[create_plan]
-        EC[estimate_complexity]
-        ECLLM[estimate_complexity_with_llm]
-        RP[refine_plan]
-        FB[_create_fallback_plan]
-        LG[_create_plan_legacy]
-        GC[_get_available_collections]
+    subgraph SCOPE["テストスコープ"]
+        A["is_low"]
     end
-
     subgraph OUT["テスト対象外"]
-        EX[Executor]
-        QD[Qdrant検索]
-        RS[ReasoningTool]
+        B["BatteryMonitor の通信"]
     end
-
-    CP -.-> EX
-    CP -.-> QD
-    CP -.-> RS
-
-    style SCOPE fill:#e8f5e9,stroke:#4CAF50
-    style OUT fill:#fce4ec,stroke:#E91E63
+    B -.-> A
+classDef default fill:#000,stroke:#fff,color:#fff
+class A,B default
+style SCOPE fill:#1a1a1a,stroke:#4CAF50,color:#fff
+style OUT fill:#1a1a1a,stroke:#E91E63,color:#fff
 ```
 
 ---
@@ -285,36 +273,19 @@ flowchart TB
 ```
 ```
 
-**具体例（Plannerテスト）**:
+**具体例（battery_logic のテスト）**:
 
 ```mermaid
 flowchart TB
-    subgraph TC1["TestEstimateComplexity（7件）"]
-        T1A[no_keywords_short_query]
-        T1B[single_keyword]
-        T1C[multiple_keywords]
-        T1D[long_query_100 / 200]
-        T1E[upper_clamp]
-        T1F[empty_string]
+    subgraph TC1["TestIsLow（3件）"]
+        T1["below_threshold"]
+        T2["equal_to_threshold"]
+        T3["nan_percentage"]
     end
-
-    subgraph TC2["TestCreateFallbackPlan（6件）"]
-        T2A[basic_structure]
-        T2B[original_query_preserved]
-        T2C[step_composition]
-        T2D[collection_is_wikipedia_ja]
-    end
-
-    subgraph TC3["TestCreatePlan（6件）"]
-        T3A[normal_plan_generation]
-        T3B[plan_id_is_set]
-        T3C[complexity_overwritten]
-        T3D[llm_failure_returns_fallback]
-    end
-
-    SRC1[estimate_complexity] -.-> TC1
-    SRC2[_create_fallback_plan] -.-> TC2
-    SRC3[create_plan] -.-> TC3
+    SRC["is_low"] -.-> TC1
+classDef default fill:#000,stroke:#fff,color:#fff
+class T1,T2,T3,SRC default
+style TC1 fill:#1a1a1a,stroke:#fff,color:#fff
 ```
 
 ### 5.2 処理フロー図（Mermaid）
@@ -410,28 +381,19 @@ def fixture_name(dependency):
 **補足**: 必要に応じて注意点を記載。
 ```
 
-**具体例（Plannerテスト）**:
+**具体例（ノードのテスト）**:
 
 ```markdown
-#### `planner_instance`
+#### `ros_context`
 
-**概要**: 外部依存を全てモックしたPlannerインスタンスを生成。
-
-**生成手順**:
-
-1. `genai.Client` をモックに差し替え
-2. `KeywordExtractor` をモックに差し替え（MeCab不要）
-3. `Planner(config=mock_config)` でインスタンス生成
-4. `planner.client` をモッククライアントに上書き
+**概要**: テストの前後で rclpy を初期化・終了する。
 
 ```python
 @pytest.fixture
-def planner_instance(mock_config, mock_genai_client):
-    with patch(PATCH_GENAI_CLIENT, return_value=mock_genai_client), \
-         patch(PATCH_KEYWORD_EXTRACTOR, return_value=MagicMock()):
-        planner = Planner(config=mock_config)
-        planner.client = mock_genai_client
-        return planner
+def ros_context():
+    rclpy.init()
+    yield
+    rclpy.shutdown()
 ```
 ```
 
@@ -444,28 +406,8 @@ def planner_instance(mock_config, mock_genai_client):
 
 | データ名 | 型 | 用途 | 概要 |
 |---------|------|------|------|
-| `VALID_PLAN_JSON` | `str` (JSON) | 正常系テスト | 有効なExecutionPlan JSON |
-| `INVALID_JSON` | `str` | 異常系テスト | パース不可能な壊れたJSON |
-| `PLAN_WITH_BAD_DEPS_JSON` | `str` (JSON) | 境界値テスト | 不正な依存関係を含む計画 |
-```
-
-各データの構造をコードブロックで示す場合:
-
-```markdown
-#### `VALID_PLAN_JSON`
-
-**概要**: 正常な2ステップ計画（rag_search → reasoning）。
-
-```python
-VALID_PLAN_JSON = json.dumps({
-    "original_query": "東京タワーの高さは？",
-    "complexity": 0.2,
-    "steps": [
-        {"step_id": 1, "action": "rag_search", ...},
-        {"step_id": 2, "action": "reasoning", ...},
-    ],
-})
-```
+| `THRESHOLD` | `float` | 境界値テスト | 判定のしきい値 |
+| `NAN_PERCENTAGE` | `float` | 異常系テスト | 残量が測れない場合の値 |
 ```
 
 ### 6.5 ヘルパー関数
@@ -477,8 +419,8 @@ VALID_PLAN_JSON = json.dumps({
 
 | 関数名 | 概要 |
 |-------|------|
-| `_make_llm_response(text)` | 指定テキストを返すGemini応答モックを生成 |
-| `_make_llm_response_none()` | `response.text = None` の応答モックを生成 |
+| `_make_battery_state(percentage)` | 指定した残量の `BatteryState` を作る |
+| `_spin_until(node, condition, timeout)` | 条件が満たされるまで期限つきで spin する |
 ```
 
 ---
@@ -530,19 +472,12 @@ VALID_PLAN_JSON = json.dumps({
 | **合計** | **6件** | **4件** | **3件** |
 ```
 
-**具体例（Plannerテスト）**:
+**具体例（battery_logic のテスト）**:
 
 ```markdown
 | テスト対象メソッド | 正常系 | 異常系 | 境界値 |
 |-----------------|:------:|:------:|:------:|
-| `estimate_complexity()` | ✅ 3件 | — | ✅ 4件 |
-| `_create_fallback_plan()` | ✅ 6件 | — | — |
-| `_create_plan_legacy()` | ✅ 3件 | — | — |
-| `estimate_complexity_with_llm()` | ✅ 2件 | ✅ 3件 | ✅ 2件 |
-| `create_plan()` | ✅ 3件 | ✅ 2件 | ✅ 1件 |
-| `_get_available_collections()` | ✅ 1件 | ✅ 1件 | — |
-| `refine_plan()` | ✅ 1件 | ✅ 1件 | — |
-| `__init__()` / `create_planner()` | ✅ 4件 | ✅ 1件 | — |
+| `is_low()` | ✅ 1件 | ✅ 1件 | ✅ 1件 |
 ```
 
 ---
@@ -583,38 +518,37 @@ VALID_PLAN_JSON = json.dumps({
 > 📝 **根拠**: `module_name.py` L123 で処理Xが実行されるため。
 ```
 
-**具体例（Plannerテスト: 異常系）**:
+**具体例（境界値）**:
 
 ```markdown
-#### 4-5: `test_api_exception_fallback` — API例外発生でキーワードベースにフォールバック（異常系）
+#### 1-2: `test_equal_to_threshold` — しきい値ちょうどは「少ない」に含めない（境界値）
 
 | 項目 | 内容 |
 |------|------|
-| **Setup** | `generate_content` が `Exception("API Error")` を送出 |
-| **Action** | `result = planner.estimate_complexity_with_llm("東京タワーの高さは？")` |
-| **Expected** | `assert result == pytest.approx(0.5, abs=0.01)` |
+| **Setup** | しきい値 `0.2` |
+| **Action** | `result = is_low(0.2, 0.2)` |
+| **Expected** | `assert result is False` |
 
-> 📝 **根拠**: `planner.py` L372-374 の `except → return self.estimate_complexity(query)` による。
+> 📝 **根拠**: `battery_logic.py` の比較が `<` であるため。
 ```
 
-**具体例（Plannerテスト: パラメータ化）**:
+**具体例（パラメータ化）**:
 
 ```markdown
-#### 1-3: `test_multiple_keywords` — 複数キーワード検出（正常系 / parametrize）
+#### 1-1: `test_is_low` — しきい値の前後（parametrize）
 
 **パラメータ一覧**:
 
-| query | expected |
-|-------|----------|
-| `"AとBの違いを比較して"` | `0.8` |
-| `"PythonとJavaの違いを比較して詳しく教えて"` | `0.95` |
-| `"複数の方法を教えて"` | `0.8` |
+| percentage | expected |
+|------------|----------|
+| `0.1` | `True` |
+| `0.9` | `False` |
 
 | 項目 | 内容 |
 |------|------|
-| **Setup** | `planner_instance` フィクスチャ（デフォルト） |
-| **Action** | `result = planner.estimate_complexity(query)` |
-| **Expected** | `assert result == pytest.approx(expected, abs=0.01)` |
+| **Setup** | しきい値 `0.2` |
+| **Action** | `result = is_low(percentage, 0.2)` |
+| **Expected** | `assert result is expected` |
 ```
 
 ### 8.3 SAEテーブルの記述規則
@@ -623,7 +557,7 @@ SAE（Setup-Action-Expected）テーブルは、テストの三要素を簡潔�
 
 | 項目 | 記述内容 | 記述ルール |
 |------|---------|-----------|
-| **Setup** | テスト前の準備 | モック設定・テストデータ・パッチを記述。フィクスチャのみの場合は「`planner_instance` フィクスチャ（デフォルト）」 |
+| **Setup** | テスト前の準備 | モック設定・テストデータ・パッチを記述。フィクスチャのみの場合は「`ros_context` フィクスチャ（デフォルト）」 |
 | **Action** | テスト実行 | 実際の呼び出しコードを `コード記法` で1行記述 |
 | **Expected** | 期待結果 | `assert` 文を `コード記法` で記述。複数アサーションは `<br>` で改行 |
 
@@ -631,16 +565,16 @@ SAE（Setup-Action-Expected）テーブルは、テストの三要素を簡潔�
 
 ```markdown
 <!-- フィクスチャのみ -->
-| **Setup** | `planner_instance` フィクスチャ（デフォルト） |
+| **Setup** | `ros_context` フィクスチャ（デフォルト） |
 
 <!-- モック設定あり -->
-| **Setup** | `generate_content` → `_make_llm_response("0.3")` を返す |
+| **Setup** | `node.get_clock` → 固定の時刻を返す |
 
-<!-- 複数のモック設定 -->
-| **Setup** | 1. `generate_content` → 1回目: `"0.8"`, 2回目: `VALID_PLAN_JSON`<br>2. `get_all_collections` → 空リスト |
+<!-- 複数の準備 -->
+| **Setup** | 1. パラメータ `low_threshold` を `0.3` にする<br>2. 残量 `0.25` のメッセージを作る |
 
 <!-- 例外設定 -->
-| **Setup** | `generate_content` が `Exception("API Error")` を送出 |
+| **Setup** | クライアントの `wait_for_service` が `False` を返す |
 ```
 
 **Expected の記述パターン**:
@@ -650,7 +584,7 @@ SAE（Setup-Action-Expected）テーブルは、テストの三要素を簡潔�
 | **Expected** | `assert result == 0.5` |
 
 <!-- 複数アサーション -->
-| **Expected** | `assert isinstance(plan, ExecutionPlan)`<br>`assert len(plan.steps) == 2`<br>`assert plan.steps[0].action == "rag_search"` |
+| **Expected** | `assert isinstance(msg, Bool)`<br>`assert msg.data is True` |
 
 <!-- 近似値 -->
 | **Expected** | `assert result == pytest.approx(0.65, abs=0.01)` |
@@ -666,27 +600,25 @@ SAE（Setup-Action-Expected）テーブルは、テストの三要素を簡潔�
 ### 実行コマンド
 
 ```bash
-# 全テスト実行
-pytest test_{module_name}.py -v
-
-# 特定テストクラスのみ
-pytest test_{module_name}.py::TestClassName -v
+# ホスト側（tools/ のテスト）
+uv run pytest tests/test_{module_name}.py -v
 
 # 特定テストケースのみ
-pytest test_{module_name}.py::TestClassName::test_case_name -v
+uv run pytest tests/test_{module_name}.py::TestClassName::test_case_name -v
 
-# キーワードフィルタ
-pytest test_{module_name}.py -v -k "keyword"
+# コンテナ内（ROS パッケージのテスト）
+colcon test --packages-select <pkg>
+colcon test-result --verbose
 ```
 
 ### 環境要件
 
 | 項目 | 要件 |
 |------|------|
-| Python | 3.10+ |
-| 必須パッケージ | `pytest`, `unittest.mock` |
-| 環境変数 | `API_KEY=xxxxx`（必要な場合） |
-| ネットワーク | 不要（全モック化） |
+| Python | ホスト 3.12.2 以上 / コンテナは Ubuntu 24.04 の Python 3.12 |
+| 必須パッケージ | `pytest`（結合テストは `launch_testing`） |
+| ROS 環境 | コンテナ内のテストのみ必要（Jazzy） |
+| 実機 | 不要 |
 
 ### 注意事項
 
@@ -819,3 +751,4 @@ style SCOPE fill:#1a1a1a,stroke:#fff,color:#fff
 |-----------|---------|
 | 1.0 | 初版作成 |
 | 1.1 | §11 カラーテーマ（黒背景・白文字）を必須仕様として追加、チェックリストに確認項目を追加 |
+| 2.0 | sim_ros2_v1 向けに例と実行方法を差し替え |

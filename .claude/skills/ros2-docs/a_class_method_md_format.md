@@ -1,6 +1,6 @@
 # Pythonモジュール ドキュメント フォーマット仕様書
 
-**Version 1.5** | 最終更新: 2026-06-11
+**Version 2.0** | 最終更新: 2026-12-31
 
 ---
 
@@ -16,6 +16,7 @@
    - [主な責務の記述規則](#23-主な責務の記述規則)
    - [各責務対応のモジュールの記述規則](#25-各責務対応のモジュールの記述規則)
    - [主要機能一覧の記述規則](#24-主要機能一覧の記述規則)
+- [ROS インターフェース](#26-ros-インターフェースノードの場合は必須)
 4. [アーキテクチャ構成図](#3-アーキテクチャ構成図)
    - [システム全体構成（Mermaid）](#31-システム全体構成mermaid)
    - [データフロー](#32-データフロー)
@@ -73,7 +74,7 @@
 
 ## 概要
 
-本仕様書は、Pythonモジュールのドキュメントを統一されたフォーマットで作成するための規約を定義します。IPO（Input-Process-Output）形式を採用し、シグネチャ・戻り値例・使用例を含む実用的なドキュメントを目指します。
+本仕様書は、ROS 2 のノード（rclpy）と Python モジュールのドキュメントを統一されたフォーマットで作成するための規約を定義します。IPO（Input-Process-Output）形式を採用し、シグネチャ・戻り値例・使用例を含む実用的なドキュメントを目指します。
 
 **図表について**: 本仕様書ではMermaid v9フローチャートを使用します（PyCharm Pro対応）。
 
@@ -187,11 +188,10 @@
 ```markdown
 ### 主な責務
 
-- ユーザークエリの複雑度推定
-- LLMを用いた実行計画の自動生成
-- 利用可能なコレクション（Qdrant）の取得
-- フィードバックに基づく計画の修正（リファインメント）
-- フォールバック計画の提供
+- バッテリー状態の購読
+- 残量が少ないかの判定
+- 判定結果の配信
+- しきい値をパラメータとして受け付ける
 ```
 
 **記述のポイント**:
@@ -208,11 +208,10 @@
 
 | # | 責務 | 対応モジュール | 説明 |
 |---|------|--------------|------|
-| 1 | ユーザークエリの複雑度推定 | `planner.py` | キーワード/LLMベースの複雑度分析 |
-| 2 | LLMを用いた実行計画の自動生成 | `planner.py` | Gemini APIで検索計画を生成 |
-| 3 | 利用可能なコレクションの取得 | `qdrant_client_wrapper.py` | Qdrantから動的にコレクション一覧を取得 |
-| 4 | フィードバックに基づく計画の修正 | `planner.py` | 検索結果のスコアに応じてリファインメント |
-| 5 | フォールバック計画の提供 | `planner.py` | LLMエラー時の安全な代替計画 |
+| 1 | バッテリー状態の購読 | `battery_monitor.py` | `/battery_state` を受け取る |
+| 2 | 残量が少ないかの判定 | `battery_logic.py` | ROS に依存しない判定関数 |
+| 3 | 判定結果の配信 | `battery_monitor.py` | `/battery_low` を送る |
+| 4 | しきい値の受け付け | `battery_monitor.py` | パラメータ `low_threshold` |
 ```
 
 **記述のポイント**:
@@ -230,13 +229,11 @@
 
 | 機能 | 説明 |
 |------|------|
-| `Planner` | 計画生成エージェントクラス |
-| `Planner.__init__()` | コンストラクタ（設定・モデル名指定） |
-| `Planner.create_plan()` | LLMを使用して実行計画を生成 |
-| `Planner.estimate_complexity()` | キーワードベースで複雑度を推定 |
-| `Planner.estimate_complexity_with_llm()` | LLMで複雑度を推定 |
-| `Planner.refine_plan()` | フィードバックに基づき計画を修正 |
-| `create_planner()` | Plannerインスタンスを作成するファクトリ関数 |
+| `BatteryMonitor` | 監視ノードのクラス |
+| `BatteryMonitor.__init__()` | コンストラクタ（パラメータ・通信の登録） |
+| `BatteryMonitor._on_battery()` | 受信時のコールバック |
+| `is_low()` | 残量が少ないかを判定する関数 |
+| `main()` | ノードを起動するエントリポイント |
 ```
 
 **記述のポイント**:
@@ -245,6 +242,25 @@
 - メソッドは `ClassName.method_name()` 形式
 - 関数は `function_name()` 形式
 - プライベートメソッド（`_method_name`）も必要に応じて含める
+
+---
+
+## 2.6 ROS インターフェース（ノードの場合は必須）
+
+ノードの仕様書では、概要の直後に「## ROS インターフェース」を置き、外から見える接点をすべて表にします。
+該当が無い種類は「なし」と書きます。
+
+| 種類 | 列 |
+|---|---|
+| パブリッシュするトピック | トピック名 / 型 / QoS / 配信の周期やきっかけ |
+| サブスクライブするトピック | トピック名 / 型 / QoS / 受信時の処理 |
+| サービス（サーバ・クライアント） | 名前 / 型 / 役割 |
+| アクション（サーバ・クライアント） | 名前 / 型 / フィードバックと結果 |
+| パラメータ | 名前 / 型 / 既定値 / 実行中に変更できるか |
+| TF | 親フレーム → 子フレーム / 静的か動的か |
+
+あわせて、実行ファイル名（`ros2 run <package> <executable>`）、Executor とコールバックグループ、
+ライフサイクルノードかどうかを書きます。名前は実装と `ros2 node info` で突き合わせます。
 
 ---
 
@@ -287,34 +303,14 @@ flowchart TB
 ```
 ```
 
-**具体例（Plannerモジュール）**:
+**具体例（battery_monitor ノード）**:
 
 ```mermaid
-flowchart TB
-    subgraph CLIENT["クライアント層"]
-        AGENT[Executor Agent]
-        API[API Endpoints]
-        CLI[CLI Tools]
-    end
-
-    subgraph MODULE["planner.py"]
-        PLANNER[Planner Class]
-        FACTORY[create_planner]
-    end
-
-    subgraph EXTERNAL["外部サービス層"]
-        LLM[Gemini API]
-        QDRANT[Qdrant Vector DB]
-        CONFIG[Config Service]
-    end
-
-    AGENT --> PLANNER
-    API --> PLANNER
-    CLI --> FACTORY
-    FACTORY --> PLANNER
-    PLANNER --> LLM
-    PLANNER --> QDRANT
-    PLANNER --> CONFIG
+flowchart LR
+    DRV["バッテリーのドライバ"] -->|"/battery_state"| NODE["battery_monitor"]
+    NODE -->|"/battery_low"| UI["表示ノード"]
+classDef default fill:#000,stroke:#fff,color:#fff
+class DRV,NODE,UI default
 ```
 
 ### 3.2 データフロー
@@ -376,37 +372,23 @@ flowchart LR
 ```
 ```
 
-**具体例（Plannerモジュール）**:
+**具体例（battery_monitor ノード）**:
 
 ```mermaid
 flowchart TB
-    subgraph CONST["定数・設定"]
-        PROMPT[PLAN_PROMPT_TEMPLATE]
-        KEYWORDS[COMPLEXITY_KEYWORDS]
-    end
-
-    subgraph PLANNER["Planner クラス"]
+    subgraph NODE["BatteryMonitor クラス"]
         INIT["__init__()"]
-        CREATE["create_plan()"]
-        EST["estimate_complexity()"]
-        EST_LLM["estimate_complexity_with_llm()"]
-        REFINE["refine_plan()"]
-        GET_COLL["_get_available_collections()"]
-        FALLBACK["_create_fallback_plan()"]
+        CB["_on_battery()"]
     end
-
-    subgraph FACTORY["ファクトリ関数"]
-        CREATE_P["create_planner()"]
+    subgraph LOGIC["ROS に依存しない関数"]
+        LOW["is_low()"]
     end
-
-    CONST --> PLANNER
-    CREATE_P --> INIT
-    INIT --> CREATE
-    CREATE --> EST
-    CREATE --> EST_LLM
-    CREATE --> GET_COLL
-    CREATE --> FALLBACK
-    CREATE --> REFINE
+    INIT --> CB
+    CB --> LOW
+classDef default fill:#000,stroke:#fff,color:#fff
+class INIT,CB,LOW default
+style NODE fill:#1a1a1a,stroke:#fff,color:#fff
+style LOGIC fill:#1a1a1a,stroke:#fff,color:#fff
 ```
 
 ### 4.2 依存関係テーブル
@@ -930,31 +912,15 @@ flowchart LR
 ```
 ```
 
-**具体例（Plannerモジュール）**:
+**具体例（battery_monitor ノード）**:
 
 ```mermaid
 flowchart LR
-    PLANNER[planner.py]
-
-    subgraph GOOGLE["google-genai"]
-        GENAI[genai.Client]
-        TYPES[genai.types]
-    end
-
-    subgraph QDRANT["qdrant-client"]
-        QC[QdrantClient]
-    end
-
-    subgraph INTERNAL["内部モジュール"]
-        CONFIG[services.config_service]
-        QDRANT_SVC[services.qdrant_service]
-    end
-
-    PLANNER --> GENAI
-    PLANNER --> TYPES
-    PLANNER --> QC
-    PLANNER --> CONFIG
-    PLANNER --> QDRANT_SVC
+    MODULE["battery_monitor.py"] --> RCL["rclpy"]
+    MODULE --> MSG["sensor_msgs / std_msgs"]
+    MODULE --> LOGIC["battery_logic.py"]
+classDef default fill:#000,stroke:#fff,color:#fff
+class MODULE,RCL,MSG,LOGIC default
 ```
 
 ---
@@ -1154,6 +1120,7 @@ sequenceDiagram
 - [ ] 主な責務が箇条書きで記載されている
 - [ ] 各責務対応のモジュールがテーブル形式で記載されている
 - [ ] 主要機能一覧がテーブル形式で記載されている
+- [ ] ノードの場合、ROS インターフェースの表がある（2.6）
 - [ ] アーキテクチャ構成図がMermaidで作成されている
 - [ ] モジュール構成図がMermaidで作成されている
 - [ ] 全クラス・関数が一覧表に含まれている
@@ -1179,3 +1146,4 @@ sequenceDiagram
 | 1.3 | ASCII図をMermaid v9フローチャートに変更（PyCharm Pro対応）、Mermaid記法ガイドセクションを追加 |
 | 1.4 | 概要セクションに「各責務対応のモジュール」テーブルを追加（責務→モジュール対応の明示化） |
 | 1.5 | §16.5 カラーテーマ（黒背景・白文字）を必須仕様として追加、チェックリストに確認項目を追加 |
+| 2.0 | sim_ros2_v1 向けに例を差し替え、ROS インターフェース（2.6）を追加 |
