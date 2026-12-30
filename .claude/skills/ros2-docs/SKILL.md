@@ -40,7 +40,10 @@ description: >-
   - サブグラフごとに `style <id> fill:#1a1a1a,stroke:#fff,color:#fff`
 - sequenceDiagram は先頭に `%%{ init: ... }%%` を置く（書き方はフォーマット仕様の 16.5）。
   Note の背景の変数名は `noteBkgColor`。
-- `stateDiagram-v2` は `classDef` に対応していないので、指定を付けない。
+- `stateDiagram-v2` でも `classDef` は使えるが、開始・終了の状態と、入れ子の状態（composite state）には
+  効かない（Mermaid 公式文書）。PyCharm のプレビューでの表示は確かめていない。
+- コードブロックの見本の中にコードブロックを書くときは、外側をバッククォート 4 個にする。
+  同じ 3 個だと途中で閉じ、以降の見出しと図が崩れる。
 
 ## 5. 見出しとリンク
 

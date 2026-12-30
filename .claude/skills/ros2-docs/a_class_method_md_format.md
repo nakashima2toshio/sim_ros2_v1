@@ -1,6 +1,6 @@
 # Pythonモジュール ドキュメント フォーマット仕様書
 
-**Version 2.0** | 最終更新: 2026-12-31
+**Version 2.1** | 最終更新: 2026-12-31
 
 ---
 
@@ -16,7 +16,7 @@
    - [主な責務の記述規則](#23-主な責務の記述規則)
    - [各責務対応のモジュールの記述規則](#25-各責務対応のモジュールの記述規則)
    - [主要機能一覧の記述規則](#24-主要機能一覧の記述規則)
-- [ROS インターフェース](#26-ros-インターフェースノードの場合は必須)
+   - [ROS インターフェース](#26-ros-インターフェースノードの場合は必須)
 4. [アーキテクチャ構成図](#3-アーキテクチャ構成図)
    - [システム全体構成（Mermaid）](#31-システム全体構成mermaid)
    - [データフロー](#32-データフロー)
@@ -93,6 +93,7 @@
 
 ## 目次
 ## 概要
+## ROS インターフェース（ノードの場合）
 ## 1. アーキテクチャ構成図
 ## 2. モジュール構成図
 ## 3. クラス・関数一覧表
@@ -110,6 +111,7 @@
 |-----------|:----:|------|
 | 目次 | ✅ | ドキュメント内のセクションへのリンク一覧 |
 | 概要 | ✅ | モジュールの目的、主な責務、主要機能一覧 |
+| ROS インターフェース | ⚪ | ノードの場合は必須。トピック・サービス・パラメータなどの接点（2.6） |
 | アーキテクチャ構成図 | ✅ | システム全体の位置づけとデータフロー（Mermaid） |
 | モジュール構成図 | ✅ | 内部構造と依存関係（Mermaid） |
 | クラス・関数一覧表 | ✅ | 全要素のクイックリファレンス |
@@ -243,9 +245,7 @@
 - 関数は `function_name()` 形式
 - プライベートメソッド（`_method_name`）も必要に応じて含める
 
----
-
-## 2.6 ROS インターフェース（ノードの場合は必須）
+### 2.6 ROS インターフェース（ノードの場合は必須）
 
 ノードの仕様書では、概要の直後に「## ROS インターフェース」を置き、外から見える接点をすべて表にします。
 該当が無い種類は「なし」と書きます。
@@ -269,8 +269,9 @@
 ### 3.1 システム全体構成（Mermaid）
 
 Mermaid v9 フローチャートを使用して3層構造で表現します。
+本仕様書のひな形では色の指定を省いています。実際の文書では、必ず 16.5 の指定を付けます。
 
-```markdown
+````markdown
 ## 1. アーキテクチャ構成図
 
 ### 1.1 システム全体構成
@@ -301,7 +302,7 @@ flowchart TB
     MODULE --> EB
     MODULE --> EC
 ```
-```
+````
 
 **具体例（battery_monitor ノード）**:
 
@@ -334,7 +335,7 @@ class DRV,NODE,UI default
 
 Mermaid フローチャートでモジュールの内部構成を表現します。
 
-```markdown
+````markdown
 ## 2. モジュール構成図
 
 ### 2.1 内部モジュール構成
@@ -370,7 +371,7 @@ flowchart LR
     CLASS1 --> FUNC_A
     CLASS2 --> FUNC_B
 ```
-```
+````
 
 **具体例（battery_monitor ノード）**:
 
@@ -446,7 +447,7 @@ style LOGIC fill:#1a1a1a,stroke:#fff,color:#fff
 
 クラスの説明文の後、各メソッドを記述します。
 
-```markdown
+````markdown
 ## 4. クラス・関数 IPO詳細
 
 ### 4.X {ClassName} クラス
@@ -471,13 +472,13 @@ ClassName(param1: Type1, param2: Type2 = default_value)
 | **Input** | `param1: Type1`, `param2: Type2 = default_value` |
 | **Process** | 処理内容の説明 |
 | **Output** | ClassNameインスタンス |
-```
+````
 
 ### 6.2 メソッドの記述形式
 
 メソッド名の直下に「**概要**:」ラベルを付けて概要を記述し、その後にシグネチャ・IPOテーブルを続けます。
 
-```markdown
+````markdown
 #### メソッド: `method_name`
 
 **概要**: メソッドの説明文（1行）。
@@ -513,13 +514,13 @@ result = instance.method_name(param1="input")
 print(result)
 # 出力結果のコメント
 ```
-```
+````
 
 ### 6.3 関数の記述形式
 
 関数名の直下に「**概要**:」ラベルを付けて概要を記述します。
 
-```markdown
+````markdown
 ### 4.X カテゴリ名関数
 
 #### `function_name`
@@ -560,7 +561,7 @@ result = function_name(param1="value", param2=123)
 print(f"結果: {result}")
 # 結果: [{"name": "item1", "value": 100}, ...]
 ```
-```
+````
 
 ### 6.4 IPO記述の構成要素
 
@@ -625,7 +626,7 @@ print(f"結果: {result}")
 
 ### 8.1 基本形式
 
-```markdown
+````markdown
 **戻り値例**:
 ```python
 {
@@ -633,7 +634,7 @@ print(f"結果: {result}")
     "key2": 123
 }
 ```
-```
+````
 
 ### 8.2 戻り値の種類別フォーマット
 
@@ -685,7 +686,7 @@ print(f"結果: {result}")
 
 ### 9.1 基本形式
 
-```markdown
+````markdown
 ```python
 # 使用例
 from module import function_name
@@ -694,7 +695,7 @@ result = function_name(param="value")
 print(result)
 # 出力: expected_output
 ```
-```
+````
 
 ### 9.2 記述のポイント
 
@@ -707,7 +708,7 @@ print(result)
 
 ### 9.3 複雑な使用例
 
-```markdown
+````markdown
 ```python
 # 使用例
 def callback_function(current, total):
@@ -724,7 +725,7 @@ if result["success"]:
 else:
     print(f"エラー: {result['error']}")
 ```
-```
+````
 
 ---
 
@@ -760,7 +761,7 @@ else:
 
 ### 11.1 設定辞書
 
-```markdown
+````markdown
 ## 5. 設定・定数
 
 ### 5.1 CONFIG_NAME
@@ -779,7 +780,7 @@ CONFIG_NAME = {
 |-----|-------------|------|
 | `key1` | "value1" | キーの説明 |
 | `key2` | 123 | キーの説明 |
-```
+````
 
 ### 11.2 非推奨の定数
 
@@ -797,7 +798,7 @@ CONFIG_NAME = {
 
 ### 12.1 基本ワークフロー
 
-```markdown
+````markdown
 ## 6. 使用例
 
 ### 6.1 基本的なワークフロー
@@ -821,11 +822,11 @@ result = function2(data)
 # 4. 結果確認
 print(f"処理完了: {result}")
 ```
-```
+````
 
 ### 12.2 応用ワークフロー
 
-```markdown
+````markdown
 ### 6.2 応用的なワークフロー
 
 ```python
@@ -837,13 +838,13 @@ config = {
 
 result = advanced_function(data, **config)
 ```
-```
+````
 
 ---
 
 ## 13. エクスポートセクション
 
-```markdown
+````markdown
 ## 7. エクスポート
 
 `__init__.py`でエクスポートされる要素：
@@ -861,7 +862,7 @@ __all__ = [
     "DEPRECATED_CONSTANT",  # 非推奨
 ]
 ```
-```
+````
 
 ---
 
@@ -885,7 +886,7 @@ __all__ = [
 
 Mermaid フローチャートを使用して依存関係を表現します。
 
-```markdown
+````markdown
 ## 付録: 依存関係図
 
 ```mermaid
@@ -910,7 +911,7 @@ flowchart LR
     EXT2 --> E2C[submodule.Class]
     INT1 --> I1F[helper_function]
 ```
-```
+````
 
 **具体例（battery_monitor ノード）**:
 
@@ -929,13 +930,13 @@ class MODULE,RCL,MSG,LOGIC default
 
 ### 16.1 基本構文
 
-```markdown
+````markdown
 ```mermaid
 flowchart TB
     A[ノードA] --> B[ノードB]
     B --> C[ノードC]
 ```
-```
+````
 
 **方向指定**:
 
@@ -974,7 +975,7 @@ flowchart TB
 
 ### 16.4 サブグラフ
 
-```markdown
+````markdown
 ```mermaid
 flowchart TB
     subgraph GROUP1["グループ1のタイトル"]
@@ -990,21 +991,21 @@ flowchart TB
     A --> C
     B --> D
 ```
-```
+````
 
 **スタイル適用**:
 
-```markdown
+````markdown
 ```mermaid
 flowchart TB
     subgraph GROUP["グループ"]
         A[ノードA]
     end
 
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style GROUP fill:#bbf,stroke:#333
+    style A fill:#000,stroke:#4CAF50,stroke-width:2px,color:#fff
+    style GROUP fill:#1a1a1a,stroke:#fff,color:#fff
 ```
-```
+````
 
 ### 16.5 カラーテーマ（黒背景・白文字）— **必須**
 
@@ -1021,7 +1022,7 @@ flowchart TB
 
 #### flowchart / graph 図の実装パターン
 
-```markdown
+````markdown
 ```mermaid
 flowchart TB
     subgraph Layer["レイヤー名"]
@@ -1034,7 +1035,7 @@ classDef subgraphStyle fill:#1a1a1a,stroke:#fff,color:#fff
 class NodeA,NodeB default
 style Layer fill:#1a1a1a,stroke:#fff,color:#fff
 ```
-```
+````
 
 **必須ルール:**
 
@@ -1046,7 +1047,7 @@ style Layer fill:#1a1a1a,stroke:#fff,color:#fff
 
 #### sequenceDiagram 図の実装パターン
 
-```markdown
+````markdown
 ```mermaid
 %%{ init: { "theme": "base", "themeVariables": {
   "background": "#000000", "mainBkg": "#000000",
@@ -1059,7 +1060,7 @@ sequenceDiagram
     A->>B: メッセージ
     Note over A,B: 注釈（黒背景・白文字）
 ```
-```
+````
 
 **必須ルール:**
 
@@ -1091,6 +1092,8 @@ sequenceDiagram
 | ` ```python ` | Pythonコード、シグネチャ、使用例 |
 | ` ```mermaid ` | Mermaidフローチャート、図表 |
 | ` ``` ` (指定なし) | その他のテキストブロック |
+
+コードブロックの中にコードブロックを書く場合は、外側をバッククォート 4 個にします。
 
 ### 17.3 テーブル
 
@@ -1147,3 +1150,4 @@ sequenceDiagram
 | 1.4 | 概要セクションに「各責務対応のモジュール」テーブルを追加（責務→モジュール対応の明示化） |
 | 1.5 | §16.5 カラーテーマ（黒背景・白文字）を必須仕様として追加、チェックリストに確認項目を追加 |
 | 2.0 | sim_ros2_v1 向けに例を差し替え、ROS インターフェース（2.6）を追加 |
+| 2.1 | 入れ子のコードブロックの外側をバッククォート 4 個にして表示崩れを解消。2.6 の見出し階層・目次・必須セクション一覧を修正。色の見本を黒背景に統一 |

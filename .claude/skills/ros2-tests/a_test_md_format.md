@@ -1,6 +1,6 @@
 # Python 単体テスト ドキュメント フォーマット仕様書
 
-**Version 2.0** | 最終更新: 2026-12-31
+**Version 2.1** | 最終更新: 2026-12-31
 
 ---
 
@@ -202,8 +202,9 @@
 ### 4.3 責務境界図（Mermaid）
 
 テスト対象と対象外の境界をMermaidで視覚化します。
+本仕様書のひな形ではノードの色の指定を省いています。実際の文書では、必ずセクション 11 の指定を付けます。
 
-```markdown
+````markdown
 ### 1.3 責務境界図
 
 ```mermaid
@@ -221,10 +222,10 @@ flowchart LR
     A --> C
     B --> D
 
-    style SCOPE fill:#e8f5e9,stroke:#4CAF50
-    style OUT fill:#fce4ec,stroke:#E91E63
+    style SCOPE fill:#1a1a1a,stroke:#4CAF50,color:#fff
+    style OUT fill:#1a1a1a,stroke:#E91E63,color:#fff
 ```
-```
+````
 
 **具体例（battery_logic のテスト）**:
 
@@ -251,7 +252,7 @@ style OUT fill:#1a1a1a,stroke:#E91E63,color:#fff
 
 テストクラスとそのテストメソッドの対応を図示します。
 
-```markdown
+````markdown
 ## 2. テスト構成図
 
 ### 2.1 テストクラス構成
@@ -271,7 +272,7 @@ flowchart TB
     SRC1[対象メソッド1] -.-> TC1
     SRC2[対象メソッド2] -.-> TC2
 ```
-```
+````
 
 **具体例（battery_logic のテスト）**:
 
@@ -292,7 +293,7 @@ style TC1 fill:#1a1a1a,stroke:#fff,color:#fff
 
 テスト対象メソッドの内部処理フローを図示します。テスト設計の根拠として使用します。
 
-```markdown
+````markdown
 ### 2.2 処理フロー図
 
 ```mermaid
@@ -304,12 +305,12 @@ flowchart TD
     C --> End(["return 結果"])
     D --> End
 ```
-```
+````
 
 **記述のポイント**:
 - テストケースがどの分岐をカバーしているかを示すために使用
 - 正常系パス・異常系パス・境界値が視覚的に分かるようにする
-- 必要に応じてノードにスタイルを適用（正常系=緑、異常系=オレンジ等）
+- ノードは黒背景・白文字で統一し、正常系・異常系は矢印のラベルで示す
 
 ---
 
@@ -357,7 +358,7 @@ flowchart TD
 
 各フィクスチャの内容を記述します。
 
-```markdown
+````markdown
 ### 3.3 フィクスチャ詳細
 
 #### `fixture_name`
@@ -379,11 +380,11 @@ def fixture_name(dependency):
 ```
 
 **補足**: 必要に応じて注意点を記載。
-```
+````
 
 **具体例（ノードのテスト）**:
 
-```markdown
+````markdown
 #### `ros_context`
 
 **概要**: テストの前後で rclpy を初期化・終了する。
@@ -395,7 +396,7 @@ def ros_context():
     yield
     rclpy.shutdown()
 ```
-```
+````
 
 ### 6.4 テストデータ定義
 
@@ -594,7 +595,7 @@ SAE（Setup-Action-Expected）テーブルは、テストの三要素を簡潔�
 
 ## 9. 実行方法
 
-```markdown
+````markdown
 ## 6. 実行方法
 
 ### 実行コマンド
@@ -624,7 +625,7 @@ colcon test-result --verbose
 
 - 注意事項1
 - 注意事項2
-```
+````
 
 ---
 
@@ -677,7 +678,7 @@ colcon test-result --verbose
 
 #### flowchart 図の実装パターン
 
-```markdown
+````markdown
 ```mermaid
 flowchart TB
     subgraph SCOPE["テストスコープ"]
@@ -690,7 +691,7 @@ classDef subgraphStyle fill:#1a1a1a,stroke:#fff,color:#fff
 class NodeA,NodeB default
 style SCOPE fill:#1a1a1a,stroke:#fff,color:#fff
 ```
-```
+````
 
 **必須ルール:**
 
@@ -752,3 +753,4 @@ style SCOPE fill:#1a1a1a,stroke:#fff,color:#fff
 | 1.0 | 初版作成 |
 | 1.1 | §11 カラーテーマ（黒背景・白文字）を必須仕様として追加、チェックリストに確認項目を追加 |
 | 2.0 | sim_ros2_v1 向けに例と実行方法を差し替え |
+| 2.1 | 入れ子のコードブロックの外側をバッククォート 4 個にして表示崩れを解消。色の見本を黒背景に統一 |
