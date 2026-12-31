@@ -22,7 +22,7 @@
 1. [README.md](README.md) — プロジェクトの全体像（本書）
 2. [docs/setup_guide.md](docs/setup_guide.md) — **環境構築の手順**（セットアップガイド）
 3. [docs/learning_plan.md](docs/learning_plan.md) — **学習計画**（技術の評価・演習の一覧と詳細）
-4. [lessons/README.md](lessons/README.md) — **演習の手順書**（[P01](lessons/P01_observe_nodes.md)・[P02](lessons/P02_topics_and_messages.md)・[P03](lessons/P03_services_params_actions.md)・[P04](lessons/P04_launch_logs_bag.md)・[P05](lessons/P05_create_package.md)・[P06](lessons/P06_pub_sub_timer.md)・[P07](lessons/P07_qos.md)・[P08](lessons/P08_service_client.md)）
+4. [lessons/README.md](lessons/README.md) — **演習の手順書**（[P01](lessons/P01_observe_nodes.md)・[P02](lessons/P02_topics_and_messages.md)・[P03](lessons/P03_services_params_actions.md)・[P04](lessons/P04_launch_logs_bag.md)・[P05](lessons/P05_create_package.md)・[P06](lessons/P06_pub_sub_timer.md)・[P07](lessons/P07_qos.md)・[P08](lessons/P08_service_client.md)・[P09](lessons/P09_parameters.md)）
 5. [docs/ros2_tutorial_index.md](docs/ros2_tutorial_index.md) — 公式チュートリアルの索引
 6. [docs/ros2_essentials.md](docs/ros2_essentials.md) — ROS 2 の要点
 7. [docs/dev_workflow.md](docs/dev_workflow.md) — 日常の開発ワークフロー
@@ -204,7 +204,7 @@ style App fill:#1a1a1a,stroke:#fff,color:#fff
 | 6 | P06 | パブリッシャ・サブスクライバ・タイマ | 2 | 3h | 亀を円運動させるノード ＋ 位置を読むノード | [✅](lessons/P06_pub_sub_timer.md) |
 | 7 | P07 | QoS の実験 | 2 | 3h | QoS の不一致をわざと起こして直すノード一式 | [✅](lessons/P07_qos.md) |
 | 8 | P08 | サービスのサーバとクライアント | 2 | 3h | 亀を出現させるクライアント ＋ 自作サービス | [✅](lessons/P08_service_client.md) |
-| 9 | P09 | パラメータ | 2 | 2h | 実行中に速度を変えられるノード | 🔲 |
+| 9 | P09 | パラメータ | 2 | 2h | 実行中に速度を変えられるノード | [✅](lessons/P09_parameters.md) |
 | 10 | P10 | カスタムインターフェース | 3 | 4h | `sim_interfaces` パッケージ（msg / srv / action） | 🔲 |
 | 11 | P11 | 名前空間・リマップ | 2 | 2h | 2 匹の亀を同じノードで別々に動かす | 🔲 |
 | 12 | P12 | アクションのサーバとクライアント | 3 | 4h | 指定座標へ亀を移動させるアクション | 🔲 |
@@ -442,7 +442,7 @@ sim_ros2_v1/
 | 環境構築（STEP 1〜5） | 手順とファイルは完成。実機（macOS Apple Silicon）でビルド・起動・`ros2 doctor` まで確認済み |
 | GUI 表示 | 画面を出す仕組み（Xvfb・x11vnc・noVNC）の起動は実機で確認済み。turtlesim の表示は確認中 |
 | 学習計画 | 全 28 演習の一覧と詳細が完成（[docs/learning_plan.md](docs/learning_plan.md)） |
-| 手順書 | P01〜P08 を作成済み（[lessons/](lessons/README.md)） |
+| 手順書 | P01〜P09 を作成済み（[lessons/](lessons/README.md)） |
 | 自作パッケージ | 未着手（P05 から作り始める） |
 | 環境への追加が必要なもの | P22 の `cv_bridge`、P23 の ros2_control 一式（[学習計画 7 章](docs/learning_plan.md#7-学習環境への追加が必要なもの)） |
 
@@ -479,3 +479,4 @@ sim_ros2_v1/
 | 2026-12-31 | P06 の手順書 [lessons/P06_pub_sub_timer.md](lessons/P06_pub_sub_timer.md) を追加（完成コードは載せていない） |
 | 2026-12-31 | P07 の手順書 [lessons/P07_qos.md](lessons/P07_qos.md) を追加（完成コードは載せていない）。学習計画の P07 のつまずきどころを実機の結果に合わせて訂正 |
 | 2026-12-31 | P08 の手順書 [lessons/P08_service_client.md](lessons/P08_service_client.md) を追加（完成コードは載せていない）。`distance_server` は標準の `std_srvs/srv/Trigger` で 2 匹の亀の距離を返す形にした |
+| 2026-12-31 | P09 の手順書 [lessons/P09_parameters.md](lessons/P09_parameters.md) を追加（完成コードは載せていない） |
