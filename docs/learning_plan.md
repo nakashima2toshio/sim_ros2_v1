@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| Version | 2.1（2026-12-31 更新。2026-10-04 に全面改訂） |
+| Version | 2.2（2026-12-31 更新。2026-10-04 に全面改訂） |
 | 対象 | ROS 2 **Jazzy Jalisco** / Gazebo **Harmonic** |
 | 実装言語 | **Python（rclpy）のみ** |
 | 実行環境 | [セットアップガイド](setup_guide.md) の Docker 環境（学習準備 STEP 1〜5 の完了が前提） |
@@ -460,7 +460,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | `qos_publisher` / `qos_subscriber`（Reliability と Durability をパラメータで切り替えられる） |
 | 学ぶ技術 | `QoSProfile` / `ReliabilityPolicy` / `DurabilityPolicy` / `qos_profile_sensor_data` / `ros2 topic info --verbose` |
 | 到達確認 | ① BEST_EFFORT 配信 × RELIABLE 購読で繋がらないことを確認 ② TRANSIENT_LOCAL で「後から起動した購読者が最新値を受け取る」ことを確認 |
-| つまずきどころ | エラーが出ないので、不一致に気づけない（それを体験するのが目的） |
+| つまずきどころ | 警告が 1 回出るだけでノードは動き続けるので、不一致に気づきにくい（それを体験するのが目的）。`ros2 topic echo` は送る側に合わせるため、見えても安心できない |
 | 参考 | `quality_of_service_demo_py`。理論は [`ros2_essentials.md` 3 章](ros2_essentials.md#3-qos-の考え方) |
 
 > **なぜ独立した演習にしたか。** QoS 不一致は ROS 2 で最も原因を特定しにくい障害である。
@@ -948,3 +948,4 @@ S1 で CLI に慣れておくのはこのためである。
 | 2026-08-04 | 1.0 | 初版。公式チュートリアルの順序に沿った 6 ステージ・19 章構成 |
 | 2026-10-04 | 2.0 | **全面改訂。** 技術を洗い出して重要度・使用頻度・難易度で評価し直し、演習プログラム 28 本に再構成。QoS・名前空間・Executor・ライフサイクル・シミュレーション時間・カメラ画像処理・ros2_control・Nav2 Python API を独立した演習として追加。章番号を L01〜L19 から P01〜P28 に変更。Jazzy 固有の注意点（TwistStamped）を原本ソースで確認して明記 |
 | 2026-12-31 | 2.1 | P03 のつまずきどころを訂正。「背景色は `/clear` を呼ぶまで変わらない」は現在の turtlesim（1.8.4）に当てはまらないため、再起動すると値が元に戻る点に差し替え |
+| 2026-12-31 | 2.2 | P07 のつまずきどころを訂正。「エラーが出ない」としていたが、Jazzy の rclpy は QoS が合わないと WARN を 1 回出すため |
