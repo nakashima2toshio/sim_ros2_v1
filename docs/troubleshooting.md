@@ -22,7 +22,8 @@ ROS 2 学習中に高頻度で遭遇する問題と、その切り分け手順�
 | 症状 | 最も可能性が高い原因 | 参照 |
 |---|---|---|
 | `Package 'xxx' not found` / ノードが見つからない | `source install/setup.bash` を忘れている | [5.1](#51-source-忘れ) |
-| トピックは `list` に出るのに `echo` で何も来ない | **QoS 不一致** | [4.1](#41-qos-不一致) |
+| `echo` では見えるのに、自分のノードには届かない | **QoS 不一致** | [4.1](#41-qos-不一致) |
+| トピックは `list` に出るのに `echo` で何も来ない | 送る側がいない / 送っていない（QoS ではない） | [4.1](#41-qos-不一致) |
 | `talker` は動くが `listener` が受け取らない | DDS / ネットワーク設定 | [4.2](#42-ノード同士が見えない) |
 | `.msg` を変更したのに古い型が使われる | ビルドキャッシュ | [5.2](#52-インターフェース変更が反映されない) |
 | `colcon build` が途中で固まる / OOM | 並列数過多 | [5.3](#53-ビルドが固まる--メモリ不足) |
@@ -155,8 +156,17 @@ URL の形（`23-%E8%A9%95...`）のまま探すため、日本語を含む見�
 
 ### 4.1 QoS 不一致
 
-**症状:** `ros2 topic list` にトピックは出るが、`ros2 topic echo` で何も表示されない。
-エラーも出ない。
+**症状:** `ros2 topic list` にトピックが出て、`ros2 topic echo` ではデータも見えるのに、
+**自分のノードには届かない**。ノードはエラーで止まらず、そのまま動き続ける。
+
+**手がかり:** 配信側・購読側の両方のノードが、起動して相手を見つけたときに**警告を 1 回だけ**出す。
+最後の `RELIABILITY` や `DURABILITY` が、合わなかった設定の名前である。
+
+```
+[WARN] [...] [qos_subscriber]: New publisher discovered on topic 'qos_test', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+```
+
+ログに埋もれたり、`--log-level error` で消していたりすると、**無言で何も起きない**ように見える。
 
 **原因:** 配信側と購読側の QoS が非互換。特に次の 2 パターン。
 
@@ -173,6 +183,14 @@ ros2 topic info /scan --verbose
 
 出力の publisher / subscriber それぞれの `QoS profile` を突き合わせる。
 
+> ⚠️ **`echo` で見えることは、QoS が合っている証拠にならない。** `ros2 topic echo` は、送る側の QoS に
+> **自分のほうを合わせる**ので、不一致があってもデータが見える。
+> 自分のノードと同じ条件で試すには、`--qos-reliability reliable` などを付ける。
+>
+> 逆に、何も付けない `echo` でデータが来ないときは、QoS ではない。`ros2 topic info <トピック>` の
+> `Publisher count` を見る。0 なら送る側がいない（受け取る側だけでも `list` には出る）。
+> 1 以上なら、送る側がまだ何も送っていないか、通信そのものが通っていない（[4.2](#42-ノード同士が見えない)）。
+
 **対処:** 購読側の QoS を配信側に合わせる。センサ系は `BEST_EFFORT` が標準。
 
 ```python
@@ -187,6 +205,7 @@ self.create_subscription(LaserScan, '/scan', self.cb, qos)
 ```
 
 詳細は [`ros2_essentials.md` 3章](ros2_essentials.md#3-qos-の考え方)。
+わざと起こして直す手順は [P07](../lessons/P07_qos.md) にある。
 
 ### 4.2 ノード同士が見えない
 
@@ -548,3 +567,4 @@ Docker Hub から `sim_ros2_v1:jazzy` を探しに行く。そこには無いの
 | 2026-08-04 | 初版。README からトラブルシューティングを分離して作成 |
 | 2026-10-05 | 5.6（ros2 が見つからない）・7.4（ポート衝突）・7.5（pull access denied）を追加 |
 | 2026-11-27 | 3.5（PyCharm のプレビューで別ファイルの見出しへジャンプしない）を追加 |
+| 2026-12-31 | 4.1（QoS 不一致）の症状を、P07 で確かめた動作に合わせて訂正。`echo` は送る側に合わせるため見えること、警告が 1 回出ること、`echo` に何も出ないときの見方を書いた。1 章の索引も合わせた（実機で確認済み） |
