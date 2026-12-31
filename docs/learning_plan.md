@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| Version | 2.2（2026-12-31 更新。2026-10-04 に全面改訂） |
+| Version | 2.3（2026-12-31 更新。2026-10-04 に全面改訂） |
 | 対象 | ROS 2 **Jazzy Jalisco** / Gazebo **Harmonic** |
 | 実装言語 | **Python（rclpy）のみ** |
 | 実行環境 | [セットアップガイド](setup_guide.md) の Docker 環境（学習準備 STEP 1〜5 の完了が前提） |
@@ -497,7 +497,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | `sim_interfaces` パッケージ：`TurtleStatus.msg`、`SetTarget.srv`、`MoveTo.action`（P12 で使う） |
 | 学ぶ技術 | `rosidl_default_generators` / `CMakeLists.txt` の `rosidl_generate_interfaces` / `package.xml` の `member_of_group` |
 | 到達確認 | `ros2 interface show sim_interfaces/msg/TurtleStatus` で自作の型が表示され、P06 のノードから配信できる |
-| つまずきどころ | ⚠️ **インターフェース用パッケージは `ament_python` では作れない。** Python だけで学ぶ場合でも、この 1 パッケージだけは `ament_cmake` にする必要がある。変更後に使う側を再ビルドし忘れる（troubleshooting 5.2） |
+| つまずきどころ | ⚠️ **インターフェース用パッケージは `ament_python` では作れない。** Python だけで学ぶ場合でも、この 1 パッケージだけは `ament_cmake` にする必要がある。型を変えた後に、使う側のノードを起動し直し忘れる。**エラーも警告も出ずに届かなくなる**（troubleshooting 5.2） |
 | 参考 | `action_tutorials_interfaces` |
 
 #### P11 名前空間・リマップ ★2
@@ -949,3 +949,4 @@ S1 で CLI に慣れておくのはこのためである。
 | 2026-10-04 | 2.0 | **全面改訂。** 技術を洗い出して重要度・使用頻度・難易度で評価し直し、演習プログラム 28 本に再構成。QoS・名前空間・Executor・ライフサイクル・シミュレーション時間・カメラ画像処理・ros2_control・Nav2 Python API を独立した演習として追加。章番号を L01〜L19 から P01〜P28 に変更。Jazzy 固有の注意点（TwistStamped）を原本ソースで確認して明記 |
 | 2026-12-31 | 2.1 | P03 のつまずきどころを訂正。「背景色は `/clear` を呼ぶまで変わらない」は現在の turtlesim（1.8.4）に当てはまらないため、再起動すると値が元に戻る点に差し替え |
 | 2026-12-31 | 2.2 | P07 のつまずきどころを訂正。「エラーが出ない」としていたが、Jazzy の rclpy は QoS が合わないと WARN を 1 回出すため |
+| 2026-12-31 | 2.3 | P10 のつまずきどころを訂正。「使う側を再ビルドし忘れる」としていたが、Python のノードは再ビルドしなくても、起動し直せば新しい型を使うため |
