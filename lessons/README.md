@@ -21,7 +21,8 @@
 | P08 | サービスのサーバとクライアント | 2 | [P08_service_client.md](P08_service_client.md) |
 | P09 | パラメータ | 2 | [P09_parameters.md](P09_parameters.md) |
 | P10 | カスタムインターフェース | 3 | [P10_custom_interfaces.md](P10_custom_interfaces.md) |
-| P11〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
+| P11 | 名前空間・リマップ | 2 | [P11_namespace_remap.md](P11_namespace_remap.md) |
+| P12〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
 
 手順書は、取り組む演習の少し先まで作っていく。
 
