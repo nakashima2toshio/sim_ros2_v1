@@ -17,6 +17,13 @@ if [ "${START_GUI:-1}" = "1" ]; then
 
     echo "[entrypoint] GUI を起動します (display=${DISPLAY_NUM}, size=${SCREEN_SIZE})"
 
+    # コンテナを作り直さずに再起動すると、前回の Xvfb のロックが /tmp に残っていることがある。
+    # 残っていると Xvfb が「すでに動いている」と判断して起動しない。ここはコンテナの起動直後で、
+    # X はまだ 1 つも動いていないため、残っているものは必ず古い。消してから起動する。
+    X_NUM="${DISPLAY_NUM##*:}"
+    X_NUM="${X_NUM%%.*}"
+    rm -f "/tmp/.X${X_NUM}-lock" "/tmp/.X11-unix/X${X_NUM}"
+
     Xvfb "${DISPLAY_NUM}" -screen 0 "${SCREEN_SIZE}" >/var/log/xvfb.log 2>&1 &
 
     # X が受け付けられるようになるまで待つ（起動直後は接続に失敗する）
@@ -24,6 +31,9 @@ if [ "${START_GUI:-1}" = "1" ]; then
         if DISPLAY="${DISPLAY_NUM}" xdpyinfo >/dev/null 2>&1; then break; fi
         sleep 0.5
     done
+    if ! DISPLAY="${DISPLAY_NUM}" xdpyinfo >/dev/null 2>&1; then
+        echo "[entrypoint] ⚠️ Xvfb が起動していません。画面は出ません。原因: /var/log/xvfb.log" >&2
+    fi
 
     DISPLAY="${DISPLAY_NUM}" fluxbox >/var/log/fluxbox.log 2>&1 &
     x11vnc -display "${DISPLAY_NUM}" -forever -shared -nopw \
