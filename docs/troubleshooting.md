@@ -261,13 +261,19 @@ Could not find a connection between 'map' and 'base_link'
 |---|---|---|
 | そのフレームを配信するノードが起動していない | `ros2 run tf2_tools view_frames` | 該当ノードを起動 |
 | フレーム名の typo | `ros2 topic echo /tf --once` | 名前を修正 |
-| 時刻がずれている（未来 / 過去すぎる） | — | `lookup_transform` に `Time()`（＝最新）を渡す |
+| 時刻が少しだけずれている（1 秒未満） | エラー文の 2 つの時刻を見比べる | `lookup_transform` に `Time()`（＝最新）を渡す |
+| 時計が揃っていない（2 つの時刻の**桁がまるで違う**） | `ros2 param get <ノード> use_sim_time` | シミュレーション中は、全ノードの `use_sim_time` を `true` に揃える（[P20](../lessons/P20_sim_time.md)） |
+| シミュレーションだけを起動し直し、時刻が 0 に戻った（`TF_OLD_DATA` が続く） | `/clock` の値 | TF を使うノードも起動し直す |
+| TF の木が 2 つに分かれている（`Could not find a connection`） | `view_frames` の図 | 親フレームの綴りを直す |
 | 静的 TF を後から購読した | `ros2 topic info /tf_static -v` | `/tf_static` は `TRANSIENT_LOCAL` で購読する |
 
 ```bash
 ros2 run tf2_tools view_frames               # ツリー全体を PDF 出力
 ros2 run tf2_ros tf2_echo map base_link      # 個別の変換を確認
 ```
+
+> **エラーが出ないこともある。** `Time()` は、TF の配信が止まっても、最後に届いた古い値を返し続ける。
+> 値が変わらないときは、返ってきた変換の `header.stamp` を見る（[P15](../lessons/P15_tf2.md) の Step 6.2）。
 
 ---
 
@@ -623,3 +629,4 @@ docker compose -f docker-compose/docker-compose.yml build
 | 2026-12-31 | 4.1（QoS 不一致）の症状を、P07 で確かめた動作に合わせて訂正。`echo` は送る側に合わせるため見えること、警告が 1 回出ること、`echo` に何も出ないときの見方を書いた。1 章の索引も合わせた（実機で確認済み） |
 | 2026-12-31 | 7.6（noVNC は開くが画面が出ない）を追加。一時的なコンテナで、強制停止と再起動によって再現することと、`entrypoint.sh` の修正で直ることを確認済み |
 | 2026-12-31 | 5.2（インターフェース変更が反映されない）に、届かなくなる症状・原因・`Topic type hash` での確かめ方を追加。Python のノードは起動し直すだけでよいことを書いた（実機で確認済み。C++ のノードについては未確認） |
+| 2027-01-01 | 4.4（TF の変換が見つからない）に、`use_sim_time` の不揃い・シミュレーションの起動し直し・木が分かれたとき・配信が止まってもエラーが出ないことを追加（P15・P20 で確認） |

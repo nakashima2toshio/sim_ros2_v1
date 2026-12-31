@@ -22,7 +22,7 @@
 1. [README.md](README.md) — プロジェクトの全体像（本書）
 2. [docs/setup_guide.md](docs/setup_guide.md) — **環境構築の手順**（セットアップガイド）
 3. [docs/learning_plan.md](docs/learning_plan.md) — **学習計画**（技術の評価・演習の一覧と詳細）
-4. [lessons/README.md](lessons/README.md) — **演習の手順書**（[P01](lessons/P01_observe_nodes.md)・[P02](lessons/P02_topics_and_messages.md)・[P03](lessons/P03_services_params_actions.md)・[P04](lessons/P04_launch_logs_bag.md)・[P05](lessons/P05_create_package.md)・[P06](lessons/P06_pub_sub_timer.md)・[P07](lessons/P07_qos.md)・[P08](lessons/P08_service_client.md)・[P09](lessons/P09_parameters.md)・[P10](lessons/P10_custom_interfaces.md)・[P11](lessons/P11_namespace_remap.md)）
+4. [lessons/README.md](lessons/README.md) — **演習の手順書**（[P01](lessons/P01_observe_nodes.md)・[P02](lessons/P02_topics_and_messages.md)・[P03](lessons/P03_services_params_actions.md)・[P04](lessons/P04_launch_logs_bag.md)・[P05](lessons/P05_create_package.md)・[P06](lessons/P06_pub_sub_timer.md)・[P07](lessons/P07_qos.md)・[P08](lessons/P08_service_client.md)・[P09](lessons/P09_parameters.md)・[P10](lessons/P10_custom_interfaces.md)・[P11](lessons/P11_namespace_remap.md)・[P12](lessons/P12_action_server_client.md)・[P13](lessons/P13_executor_callback_groups.md)・[P14](lessons/P14_launch.md)・[P15](lessons/P15_tf2.md)・[P16](lessons/P16_urdf_xacro_rviz.md)・[P17](lessons/P17_lifecycle_node.md)・[P18](lessons/P18_testing.md)・[P19](lessons/P19_gazebo_bridge.md)・[P20](lessons/P20_sim_time.md)）
 5. [docs/ros2_tutorial_index.md](docs/ros2_tutorial_index.md) — 公式チュートリアルの索引
 6. [docs/ros2_essentials.md](docs/ros2_essentials.md) — ROS 2 の要点
 7. [docs/dev_workflow.md](docs/dev_workflow.md) — 日常の開発ワークフロー
@@ -207,15 +207,15 @@ style App fill:#1a1a1a,stroke:#fff,color:#fff
 | 9 | P09 | パラメータ | 2 | 2h | 実行中に速度を変えられるノード | [✅](lessons/P09_parameters.md) |
 | 10 | P10 | カスタムインターフェース | 3 | 4h | `sim_interfaces` パッケージ（msg / srv / action） | [✅](lessons/P10_custom_interfaces.md) |
 | 11 | P11 | 名前空間・リマップ | 2 | 2h | 2 匹の亀を同じノードで別々に動かす | [✅](lessons/P11_namespace_remap.md) |
-| 12 | P12 | アクションのサーバとクライアント | 3 | 4h | 指定座標へ亀を移動させるアクション | 🔲 |
-| 13 | P13 | Executor とコールバックグループ | 4 | 5h | デッドロックを再現して解消するノード | 🔲 |
-| 14 | P14 | launch ファイル | 3 | 4h | S2 の全ノードを引数つきで一括起動する launch | 🔲 |
-| 15 | P15 | tf2 による座標変換 | 4 | 6h | 亀が亀を追いかけるノード | 🔲 |
-| 16 | P16 | URDF・xacro・RViz2 | 3 | 6h | 差動二輪ロボット（LiDAR・カメラ付き）のモデル | 🔲 |
-| 17 | P17 | ライフサイクルノード | 3 | 3h | configure → activate で配信を始めるノード | 🔲 |
-| 18 | P18 | テスト | 3 | 4h | S2〜S3 のノードの単体テスト ＋ launch テスト | 🔲 |
-| 19 | P19 | Gazebo とブリッジ | 4 | 6h | P16 のロボットを Gazebo に出現させ、ROS から操作する | 🔲 |
-| 20 | P20 | シミュレーション時間 | 2 | 2h | `use_sim_time` の有無で挙動を比較する | 🔲 |
+| 12 | P12 | アクションのサーバとクライアント | 3 | 4h | 指定座標へ亀を移動させるアクション | [✅](lessons/P12_action_server_client.md) |
+| 13 | P13 | Executor とコールバックグループ | 4 | 5h | デッドロックを再現して解消するノード | [✅](lessons/P13_executor_callback_groups.md) |
+| 14 | P14 | launch ファイル | 3 | 4h | S2 の全ノードを引数つきで一括起動する launch | [✅](lessons/P14_launch.md) |
+| 15 | P15 | tf2 による座標変換 | 4 | 6h | 亀が亀を追いかけるノード | [✅](lessons/P15_tf2.md) |
+| 16 | P16 | URDF・xacro・RViz2 | 3 | 6h | 差動二輪ロボット（LiDAR・カメラ付き）のモデル | [✅](lessons/P16_urdf_xacro_rviz.md) |
+| 17 | P17 | ライフサイクルノード | 3 | 3h | configure → activate で配信を始めるノード | [✅](lessons/P17_lifecycle_node.md) |
+| 18 | P18 | テスト | 3 | 4h | S2〜S3 のノードの単体テスト ＋ launch テスト | [✅](lessons/P18_testing.md) |
+| 19 | P19 | Gazebo とブリッジ | 4 | 6h | P16 のロボットを Gazebo に出現させ、ROS から操作する | [✅](lessons/P19_gazebo_bridge.md) |
+| 20 | P20 | シミュレーション時間 | 2 | 2h | `use_sim_time` の有無で挙動を比較する | [✅](lessons/P20_sim_time.md) |
 | 21 | P21 | センサ処理と制御ループ | 3 | 5h | LiDAR で障害物を避けて走るノード | 🔲 |
 | 22 | P22 | カメラ画像処理 | 3 | 5h | 色付きの物体を検出して追うノード | 🔲 |
 | 23 | P23 | ros2_control | 5 | 8h | 差動二輪を `diff_drive_controller` で制御する構成 | 🔲 |
@@ -442,7 +442,7 @@ sim_ros2_v1/
 | 環境構築（STEP 1〜5） | 手順とファイルは完成。実機（macOS Apple Silicon）でビルド・起動・`ros2 doctor` まで確認済み |
 | GUI 表示 | 画面を出す仕組み（Xvfb・x11vnc・noVNC）の起動は実機で確認済み。turtlesim の表示は確認中 |
 | 学習計画 | 全 28 演習の一覧と詳細が完成（[docs/learning_plan.md](docs/learning_plan.md)） |
-| 手順書 | P01〜P11 を作成済み（[lessons/](lessons/README.md)） |
+| 手順書 | P01〜P20 を作成済み（[lessons/](lessons/README.md)） |
 | 自作パッケージ | 未着手（P05 から作り始める） |
 | 環境への追加が必要なもの | P22 の `cv_bridge`、P23 の ros2_control 一式（[学習計画 7 章](docs/learning_plan.md#7-学習環境への追加が必要なもの)） |
 
@@ -482,3 +482,4 @@ sim_ros2_v1/
 | 2026-12-31 | P09 の手順書 [lessons/P09_parameters.md](lessons/P09_parameters.md) を追加（完成コードは載せていない） |
 | 2026-12-31 | P10 の手順書 [lessons/P10_custom_interfaces.md](lessons/P10_custom_interfaces.md) を追加（完成したファイルは載せていない）。学習計画の P10 のつまずきどころを実機の結果に合わせて訂正 |
 | 2027-01-01 | P11 の手順書 [lessons/P11_namespace_remap.md](lessons/P11_namespace_remap.md) を追加（完成コードは載せていない）。ステージ 2（P05〜P11）の手順書がそろった |
+| 2027-01-01 | P12〜P20 の手順書 9 本を追加（完成コードは載せていない）。ステージ 3（P12〜P18）がそろい、ステージ 4 は P20 まで。手順書の作成で確かめた動作に合わせ、学習計画（2.4 版）・開発ワークフロー・要点・トラブルシューティングの説明も訂正 |

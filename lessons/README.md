@@ -22,7 +22,16 @@
 | P09 | パラメータ | 2 | [P09_parameters.md](P09_parameters.md) |
 | P10 | カスタムインターフェース | 3 | [P10_custom_interfaces.md](P10_custom_interfaces.md) |
 | P11 | 名前空間・リマップ | 2 | [P11_namespace_remap.md](P11_namespace_remap.md) |
-| P12〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
+| P12 | アクションのサーバとクライアント | 3 | [P12_action_server_client.md](P12_action_server_client.md) |
+| P13 | Executor とコールバックグループ | 4 | [P13_executor_callback_groups.md](P13_executor_callback_groups.md) |
+| P14 | launch ファイル | 3 | [P14_launch.md](P14_launch.md) |
+| P15 | tf2 による座標変換 | 4 | [P15_tf2.md](P15_tf2.md) |
+| P16 | URDF・xacro・RViz2 | 3 | [P16_urdf_xacro_rviz.md](P16_urdf_xacro_rviz.md) |
+| P17 | ライフサイクルノード | 3 | [P17_lifecycle_node.md](P17_lifecycle_node.md) |
+| P18 | テスト | 3 | [P18_testing.md](P18_testing.md) |
+| P19 | Gazebo とブリッジ | 4 | [P19_gazebo_bridge.md](P19_gazebo_bridge.md) |
+| P20 | シミュレーション時間 | 2 | [P20_sim_time.md](P20_sim_time.md) |
+| P21〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
 
 手順書は、取り組む演習の少し先まで作っていく。
 

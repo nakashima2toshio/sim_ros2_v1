@@ -46,11 +46,12 @@ source install/setup.bash
 | Python ノードのコード | **不要**（`--symlink-install` により即反映）。再実行するだけ |
 | `setup.py` の `entry_points` | `colcon build --packages-select <pkg>` |
 | `.msg` / `.srv` / `.action` | `colcon build --packages-up-to <使う側のpkg>` |
-| launch ファイル | `colcon build --packages-select <pkg>`（`share/` へコピーされるため） |
+| launch・YAML の**中身** | **不要**（`--symlink-install` でビルドしてあれば、`src/` のファイルにつながっている）。起動し直すだけ |
+| launch・YAML を**新しく足した** / `setup.py` の `data_files` | `colcon build --symlink-install --packages-select <pkg>` |
 | `package.xml` の依存 | `rosdep install` → `colcon build` |
 
-> **`--symlink-install` の効果は Python パッケージのソースに限る。**
-> launch ファイルや YAML は `install/` にコピーされるため、ビルドが必要になる。
+> **`--symlink-install` を付けずにビルドすると、launch ファイルや YAML は `install/` にコピーされ、**
+> **中身を変えるたびにビルドが必要になる。** `ls -l install/<pkg>/share/<pkg>/launch` で `->` が出れば、つながっている。
 
 ### 1.3 一日の終わり方
 
@@ -278,3 +279,4 @@ colcon test-result --verbose            # ★ 結果の詳細（これを見な�
 | 日付 | 内容 |
 |---|---|
 | 2026-08-04 | 初版。README から開発ワークフローを分離して作成 |
+| 2027-01-01 | 1.2 の launch・YAML の説明を、P14 で確かめた動作に合わせて訂正（`--symlink-install` なら、中身の編集に再ビルドは要らない） |
