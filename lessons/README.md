@@ -18,7 +18,8 @@
 | P05 | パッケージの作成とビルド | 2 | [P05_create_package.md](P05_create_package.md) |
 | P06 | パブリッシャ・サブスクライバ・タイマ | 2 | [P06_pub_sub_timer.md](P06_pub_sub_timer.md) |
 | P07 | QoS の実験 | 2 | [P07_qos.md](P07_qos.md) |
-| P08〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
+| P08 | サービスのサーバとクライアント | 2 | [P08_service_client.md](P08_service_client.md) |
+| P09〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
 
 手順書は、取り組む演習の少し先まで作っていく。
 
