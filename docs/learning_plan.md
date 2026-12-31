@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| Version | 2.3（2026-12-31 更新。2026-10-04 に全面改訂） |
+| Version | 2.4（2027-01-01 更新。2026-10-04 に全面改訂） |
 | 対象 | ROS 2 **Jazzy Jalisco** / Gazebo **Harmonic** |
 | 実装言語 | **Python（rclpy）のみ** |
 | 実行環境 | [セットアップガイド](setup_guide.md) の Docker 環境（学習準備 STEP 1〜5 の完了が前提） |
@@ -526,7 +526,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 目的 | 時間がかかり、途中経過が欲しく、中断もしたい処理を実装する |
 | 作るもの | `move_to_server`（P10 の `MoveTo.action`。亀を目標座標まで動かし、残り距離を Feedback で返す）、`move_to_client` |
 | 学ぶ技術 | `ActionServer` / `ActionClient` / `goal_callback` / `cancel_callback` / `publish_feedback` / `succeed` / `canceled` |
-| 到達確認 | 移動中に Feedback が流れ、Ctrl+C でクライアントを止めるとサーバ側でキャンセルされる |
+| 到達確認 | 移動中に Feedback が流れ、`Ctrl+C` を押したクライアントが終了前にキャンセルを要求し、サーバ側でキャンセルされる（要求せずに終わると、サーバは動き続ける） |
 | つまずきどころ | 実行コールバック内のループでサーバ全体がブロックし、キャンセル要求を受け取れない（→ P13） |
 | 参考 | `action_tutorials_py` / `examples_rclpy_minimal_action_server` |
 
@@ -552,7 +552,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | `sim_bringup` パッケージの `turtles.launch.py`：turtlesim と S2 の全ノードを、引数で亀の数・速度を変えて起動する |
 | 学ぶ技術 | `LaunchDescription` / `Node` / `DeclareLaunchArgument` / `LaunchConfiguration` / `IncludeLaunchDescription` / `IfCondition` / `PushRosNamespace` / YAML パラメータの読み込み |
 | 到達確認 | `ros2 launch sim_bringup turtles.launch.py speed:=2.0` の引数で挙動が変わる。`--show-args` で引数一覧が出る |
-| つまずきどころ | launch ファイルは `install/` にコピーされるため、編集後に再ビルドが必要（`--symlink-install` でも `setup.py` の `data_files` 登録が要る） |
+| つまずきどころ | launch・YAML は `setup.py` の `data_files` に登録しないと、ビルドが成功しても見つからない。`--symlink-install` なら中身の編集は再ビルド不要だが、**ファイルを新しく足したとき**は再ビルドが要る |
 | 参考 | 公式「Launch」の子章 5 つ |
 
 #### P15 tf2 による座標変換 ★4
@@ -574,7 +574,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | `sim_description` パッケージ：差動二輪ロボット（車体・2 輪・キャスタ・LiDAR・カメラ）の xacro、表示用 launch、RViz2 設定 |
 | 学ぶ技術 | `link` / `joint`（continuous / fixed） / `visual` / `collision` / `inertial` / xacro のマクロとプロパティ / `robot_state_publisher` / `joint_state_publisher_gui` |
 | 到達確認 | RViz2 にロボットが表示され、GUI のスライダーで車輪が回る。TF ツリーが `base_footprint → base_link → {wheel, lidar_link, camera_link}` になっている |
-| つまずきどころ | `inertial` を省略しても RViz2 では表示されるが、**Gazebo（P19）で倒れる・沈む**。ここで正しく書いておく |
+| つまずきどころ | `inertial` や `collision` を省略しても RViz2 では表示されるが、**Gazebo（P19）では、`inertial` の無い link が消えて傾き、`collision` が無いと床をすり抜ける**。ここで正しく書いておく |
 | 参考 | 公式「URDF」の子章、「RViz User Guide」 |
 
 #### P17 ライフサイクルノード ★3
@@ -600,7 +600,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | P06・P09・P15 の計算ロジックの pytest、P14 の launch を起動してトピックが流れることを確かめる `launch_testing` |
 | 学ぶ技術 | ロジックを関数に切り出してテストする設計 / `launch_testing` / `colcon test` / `colcon test-result --verbose` / ament_lint |
 | 到達確認 | `colcon test` が成功し、意図的にロジックを壊すとテストが失敗する |
-| つまずきどころ | `colcon test` は失敗しても終了コードが 0 のことがある → 必ず `test-result --verbose` を見る |
+| つまずきどころ | `colcon test` は、テストが失敗しても終了コードが 0 になる（テストを始められないときは 0 以外） → 必ず `test-result --verbose` を見る |
 | 参考 | 公式「Testing」の Python 版子章 |
 
 ### S4: シミュレーションと制御
@@ -950,3 +950,4 @@ S1 で CLI に慣れておくのはこのためである。
 | 2026-12-31 | 2.1 | P03 のつまずきどころを訂正。「背景色は `/clear` を呼ぶまで変わらない」は現在の turtlesim（1.8.4）に当てはまらないため、再起動すると値が元に戻る点に差し替え |
 | 2026-12-31 | 2.2 | P07 のつまずきどころを訂正。「エラーが出ない」としていたが、Jazzy の rclpy は QoS が合わないと WARN を 1 回出すため |
 | 2026-12-31 | 2.3 | P10 のつまずきどころを訂正。「使う側を再ビルドし忘れる」としていたが、Python のノードは再ビルドしなくても、起動し直せば新しい型を使うため |
+| 2027-01-01 | 2.4 | つまずきどころと到達確認を、手順書の作成で確かめた動作に合わせて訂正。P14：`--symlink-install` なら launch の編集に再ビルドは要らない。P16：`inertial` を省くと link が消え、床をすり抜けるのは `collision` を省いたとき。P18：終了コードが 0 になる条件。P12 の到達確認：クライアントが終わるだけではキャンセルされず、要求が必要であることを明記 |
