@@ -15,7 +15,8 @@
 | P02 | トピックとメッセージ型の操作 | 1 | [P02_topics_and_messages.md](P02_topics_and_messages.md) |
 | P03 | サービス・パラメータ・アクションの操作 | 1 | [P03_services_params_actions.md](P03_services_params_actions.md) |
 | P04 | launch・ログ・bag の操作 | 1 | [P04_launch_logs_bag.md](P04_launch_logs_bag.md) |
-| P05〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
+| P05 | パッケージの作成とビルド | 2 | [P05_create_package.md](P05_create_package.md) |
+| P06〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
 
 手順書は、取り組む演習の少し先まで作っていく。
 
