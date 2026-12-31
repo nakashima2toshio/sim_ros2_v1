@@ -29,6 +29,7 @@ ROS 2 学習中に高頻度で遭遇する問題と、その切り分け手順�
 | `colcon build` が途中で固まる / OOM | 並列数過多 | [5.3](#53-ビルドが固まる--メモリ不足) |
 | Gazebo が真っ黒 / 起動しない | GPU 非対応 / GUI 設定 | [6.1](#61-gazebo-が真っ黒--起動しない) |
 | `ign gazebo: command not found` | Humble 世代の記事を見ている | [6.2](#62-ign-gazebo-が見つからない) |
+| ブラウザで noVNC は開くが、接続できない / 画面が出ない | コンテナ内の Xvfb が起動していない | [7.6](#76-novnc-は開くが画面が出ない) |
 | RViz2 / rqt のウィンドウが出ない | GUI 表示方式の設定 | [7.1](#71-gui-ウィンドウが表示されない) |
 | 動きがカクつく / 反応が遅い | **仕様**（CPU 実行） | [3.2](#32-リアルタイムファクタが-10-に届かない) |
 | `Lookup would require extrapolation into the past` | TF の時刻ずれ | [4.4](#44-tf-の変換が見つからない) |
@@ -558,6 +559,46 @@ Docker Hub から `sim_ros2_v1:jazzy` を探しに行く。そこには無いの
 **対処:** 不要。気になる場合は `./scripts/up.sh` を使う（イメージが無ければ先に
 ビルドするので、この表示が出ない）。
 
+### 7.6 noVNC は開くが画面が出ない
+
+**症状:** `http://localhost:6080/vnc.html` のページは開くのに、「接続」を押しても画面が出ない。
+turtlesim を起動すると、`no Qt platform plugin could be initialized` を含むエラーで終わる。
+
+**確認**（コンテナ内）
+
+```bash
+tail -5 /var/log/xvfb.log
+```
+
+次の表示があれば、この節の原因に当たる。
+
+```
+Fatal server error:
+(EE) Server is already active for display 1
+	If this server is no longer running, remove /tmp/.X1-lock
+	and start again.
+```
+
+**原因:** コンテナを作り直さずに再起動した（Docker Desktop や Mac の再起動を含む）とき、
+前回の画面のロックファイル `/tmp/.X1-lock` が残っていて、Xvfb が「すでに動いている」と判断した。
+Xvfb が起動しないので、fluxbox と x11vnc も起動しない。ページを出す websockify だけが動くため、ブラウザは開く。
+
+**対処:** コンテナを作り直す（Mac で）。ビルド成果物は残る。
+
+```bash
+./scripts/down.sh
+./scripts/up.sh
+```
+
+2026-12-31 に、`entrypoint.sh` が起動時に古いロックを消すようにした。`entrypoint.sh` はイメージの中に
+入っているので、それより前に作ったイメージを使っている場合は、`down.sh` と `up.sh` の間でイメージも作り直す。
+
+```bash
+docker compose -f docker-compose/docker-compose.yml build
+```
+
+ビルドのキャッシュが残っていないと、パッケージをすべて入れ直すので時間がかかり、版も新しくなることがある。
+
 ---
 
 ## 変更履歴
@@ -568,3 +609,4 @@ Docker Hub から `sim_ros2_v1:jazzy` を探しに行く。そこには無いの
 | 2026-10-05 | 5.6（ros2 が見つからない）・7.4（ポート衝突）・7.5（pull access denied）を追加 |
 | 2026-11-27 | 3.5（PyCharm のプレビューで別ファイルの見出しへジャンプしない）を追加 |
 | 2026-12-31 | 4.1（QoS 不一致）の症状を、P07 で確かめた動作に合わせて訂正。`echo` は送る側に合わせるため見えること、警告が 1 回出ること、`echo` に何も出ないときの見方を書いた。1 章の索引も合わせた（実機で確認済み） |
+| 2026-12-31 | 7.6（noVNC は開くが画面が出ない）を追加。一時的なコンテナで、強制停止と再起動によって再現することと、`entrypoint.sh` の修正で直ることを確認済み |
