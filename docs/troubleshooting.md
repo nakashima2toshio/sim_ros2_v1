@@ -33,6 +33,7 @@ ROS 2 学習中に高頻度で遭遇する問題と、その切り分け手順�
 | RViz2 / rqt のウィンドウが出ない | GUI 表示方式の設定 | [7.1](#71-gui-ウィンドウが表示されない) |
 | 動きがカクつく / 反応が遅い | **仕様**（CPU 実行） | [3.2](#32-リアルタイムファクタが-10-に届かない) |
 | `Lookup would require extrapolation into the past` | TF の時刻ずれ | [4.4](#44-tf-の変換が見つからない) |
+| Nav2 が動き出さない / `Aborting bringup` | 60 秒以内に初期位置を教えていない | [6.5](#65-nav2-が動き出さない) |
 | PyCharm で `rclpy` が赤線になる | インタプリタパス未設定 | [3.3](#33-pycharm-で-rclpy-が解決されない) |
 | `[学習計画 2.3](...)` などのリンク（別ファイルの見出し宛て）が PyCharm のプレビューで「移動先のヘッダーが見つかりません」 | PyCharm のバグ（日本語の見出し名を読めない） | [3.5](#35-pycharm-のプレビューで別ファイルの見出しへジャンプしない) |
 | `./scripts/sh.sh: No such file or directory` | コンテナ内で実行している | [5.5](#55-scripts-のスクリプトが見つからない) |
@@ -482,6 +483,30 @@ echo $GZ_SIM_RESOURCE_PATH
 export GZ_SIM_RESOURCE_PATH=/workspace/ros2_ws/src/sim_gazebo/models:$GZ_SIM_RESOURCE_PATH
 ```
 
+### 6.5 Nav2 が動き出さない
+
+**症状:** RViz2 も地図も出ているのに、目標を与えてもロボットが動かない。
+
+```
+[lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+```
+
+**原因:** 起動してから約 60 秒以内に初期位置を教えなかったため、Nav2 が起動をあきらめた。
+この後で初期位置を教えても、動き出さない。
+
+**確認**
+
+```bash
+ros2 lifecycle get /bt_navigator      # active [3] なら準備完了
+```
+
+**対処:** Nav2 の launch を `Ctrl+C` で止めて起動し直し、60 秒以内に初期位置を教える。シミュレータはそのままでよい。
+
+`active` なのに動かず、`Failed to make progress` が出るときは、`/cmd_vel` の型が合っていないことがある。
+`ros2 topic info -v /cmd_vel` で、送る側と受け取る側が `Twist` と `TwistStamped` に分かれていないかを見る。
+
+詳しくは [P25 の手順書](../lessons/P25_nav2.md) を参照する。
+
 ---
 
 ## 7. GUI 表示
@@ -540,6 +565,7 @@ exposing port TCP 0.0.0.0:5900 -> 127.0.0.1:0: listen tcp 0.0.0.0:5900: bind: ad
 | 8000 | 他プロジェクトの FastAPI / uvicorn 開発サーバ |
 | 5678 | 他の debugpy セッション |
 | 6080 | 他の noVNC |
+| 9090 | 他の rosbridge / 監視ツールの Prometheus（P28 で公開した後だけ） |
 
 > 2026-10-05 以前の `docker-compose.yml` は 5900 を公開していたため、
 > 画面共有が有効な Mac では必ずこのエラーになった。現在は 5900 を公開していない。
@@ -551,7 +577,7 @@ exposing port TCP 0.0.0.0:5900 -> 127.0.0.1:0: listen tcp 0.0.0.0:5900: bind: ad
 lsof -nP -iTCP:6080 -sTCP:LISTEN
 ```
 
-`./scripts/up.sh` は起動前にこの確認を自動で行い、使用中なら止まって知らせる
+`./scripts/up.sh` は起動前にこの確認を自動で行い、別のアプリが使用中なら止まって知らせる
 （ただし root 権限で動くプロセスは `lsof` に表示されないことがある）。
 
 **対処:** 使用元のアプリを止めるか、`.env` で番号を変える。
@@ -630,3 +656,4 @@ docker compose -f docker-compose/docker-compose.yml build
 | 2026-12-31 | 7.6（noVNC は開くが画面が出ない）を追加。一時的なコンテナで、強制停止と再起動によって再現することと、`entrypoint.sh` の修正で直ることを確認済み |
 | 2026-12-31 | 5.2（インターフェース変更が反映されない）に、届かなくなる症状・原因・`Topic type hash` での確かめ方を追加。Python のノードは起動し直すだけでよいことを書いた（実機で確認済み。C++ のノードについては未確認） |
 | 2027-01-01 | 4.4（TF の変換が見つからない）に、`use_sim_time` の不揃い・シミュレーションの起動し直し・木が分かれたとき・配信が止まってもエラーが出ないことを追加（P15・P20 で確認） |
+| 2027-01-01 | 6.5（Nav2 が動き出さない）を追加（P25 で確認） |

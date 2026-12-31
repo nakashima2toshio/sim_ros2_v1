@@ -18,15 +18,29 @@ env_value() {
 NOVNC_PORT="$(env_value NOVNC_PORT 6080)"
 FOXGLOVE_PORT="$(env_value FOXGLOVE_PORT 8765)"
 DEBUGPY_PORT="$(env_value DEBUGPY_PORT 5678)"
+ROSBRIDGE_PORT="$(env_value ROSBRIDGE_PORT 9090)"
 
 # ---------------------------------------------------------------------------
 # 1. ポートの空き確認
 # ---------------------------------------------------------------------------
-# 自分のコンテナが既に使っている場合は衝突ではないので、起動中なら確認を飛ばす。
-if command -v lsof >/dev/null 2>&1 && [ -z "$("${COMPOSE[@]}" ps -q "${SERVICE}" 2>/dev/null)" ]; then
+if command -v lsof >/dev/null 2>&1; then
+    entries=("NOVNC_PORT:${NOVNC_PORT}" "FOXGLOVE_PORT:${FOXGLOVE_PORT}" "DEBUGPY_PORT:${DEBUGPY_PORT}")
+    # rosbridge は P28 まで公開しない。docker-compose.yml の行が有効なときだけ調べる。
+    if grep -qE '^[[:space:]]*-.*ROSBRIDGE_PORT' "${COMPOSE_FILE}"; then
+        entries+=("ROSBRIDGE_PORT:${ROSBRIDGE_PORT}")
+    fi
+
+    # 自分のコンテナが既に使っているポートは衝突ではないので、飛ばす。
+    own_ports=""
+    own_id="$("${COMPOSE[@]}" ps -q "${SERVICE}" 2>/dev/null || true)"
+    if [ -n "${own_id}" ]; then
+        own_ports=" $(docker port "${own_id}" 2>/dev/null | sed 's/.*://' | tr '\n' ' ' || true)"
+    fi
+
     busy=0
-    for entry in "NOVNC_PORT:${NOVNC_PORT}" "FOXGLOVE_PORT:${FOXGLOVE_PORT}" "DEBUGPY_PORT:${DEBUGPY_PORT}"; do
+    for entry in "${entries[@]}"; do
         key="${entry%%:*}"; port="${entry##*:}"
+        case "${own_ports}" in *" ${port} "*) continue ;; esac
         # lsof は「該当なし（＝ポートが空いている）」のとき終了コード 1 を返す。
         # set -e / pipefail のままだと、正常な状況でスクリプトが黙って終了してしまうため || true を付ける
         owner="$(lsof -nP -iTCP:"${port}" -sTCP:LISTEN 2>/dev/null | awk 'NR==2 {print $1" (PID "$2")"}' || true)"

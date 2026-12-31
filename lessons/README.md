@@ -31,9 +31,16 @@
 | P18 | テスト | 3 | [P18_testing.md](P18_testing.md) |
 | P19 | Gazebo とブリッジ | 4 | [P19_gazebo_bridge.md](P19_gazebo_bridge.md) |
 | P20 | シミュレーション時間 | 2 | [P20_sim_time.md](P20_sim_time.md) |
-| P21〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
+| P21 | センサ処理と制御ループ | 3 | [P21_obstacle_avoider.md](P21_obstacle_avoider.md) |
+| P22 | カメラ画像処理 | 3 | [P22_color_tracker.md](P22_color_tracker.md) |
+| P23 | ros2_control | 5 | [P23_ros2_control.md](P23_ros2_control.md) |
+| P24 | SLAM | 3 | [P24_slam.md](P24_slam.md) |
+| P25 | Nav2 の起動と設定 | 5 | [P25_nav2.md](P25_nav2.md) |
+| P26 | Nav2 を Python から操作 | 3 | [P26_nav2_python.md](P26_nav2_python.md) |
+| P27 | rosbag2 の記録と解析 | 3 | [P27_rosbag_analysis.md](P27_rosbag_analysis.md) |
+| P28 | Web 連携 | 4 | [P28_web.md](P28_web.md) |
 
-手順書は、取り組む演習の少し先まで作っていく。
+全 28 演習の手順書がそろっている。手元の結果と違う所を見つけたら、直して変更履歴に残す。
 
 ## 手順書の書き方
 

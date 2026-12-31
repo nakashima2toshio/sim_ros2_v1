@@ -23,7 +23,7 @@ description: >-
 | 変えたもの | 確認 | 場所 |
 |---|---|---|
 | Python（ホスト側） | `uv run ruff check .`、`uv run python -m compileall -q <path>` | Mac |
-| `tools/`・`tests/`（作成後） | `uv run pytest tests -q` | Mac |
+| `tools/`・`tests/`（作成後） | `uv run python -m pytest tests -q` | Mac |
 | `ros2_ws/src/` | `colcon build --symlink-install` → `colcon test` → `colcon test-result --verbose` | コンテナ |
 | `scripts/*.sh`・`entrypoint.sh` | `bash -n <file>` | Mac |
 | `docker-compose/` | `docker compose -f docker-compose/docker-compose.yml config -q` | Mac |

@@ -261,3 +261,6 @@ ros2_ws/log/
 
 # rosbag2
 bags/
+
+# Web 連携（P28）の npm の部品
+node_modules/

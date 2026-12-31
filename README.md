@@ -22,7 +22,7 @@
 1. [README.md](README.md) — プロジェクトの全体像（本書）
 2. [docs/setup_guide.md](docs/setup_guide.md) — **環境構築の手順**（セットアップガイド）
 3. [docs/learning_plan.md](docs/learning_plan.md) — **学習計画**（技術の評価・演習の一覧と詳細）
-4. [lessons/README.md](lessons/README.md) — **演習の手順書**（[P01](lessons/P01_observe_nodes.md)・[P02](lessons/P02_topics_and_messages.md)・[P03](lessons/P03_services_params_actions.md)・[P04](lessons/P04_launch_logs_bag.md)・[P05](lessons/P05_create_package.md)・[P06](lessons/P06_pub_sub_timer.md)・[P07](lessons/P07_qos.md)・[P08](lessons/P08_service_client.md)・[P09](lessons/P09_parameters.md)・[P10](lessons/P10_custom_interfaces.md)・[P11](lessons/P11_namespace_remap.md)・[P12](lessons/P12_action_server_client.md)・[P13](lessons/P13_executor_callback_groups.md)・[P14](lessons/P14_launch.md)・[P15](lessons/P15_tf2.md)・[P16](lessons/P16_urdf_xacro_rviz.md)・[P17](lessons/P17_lifecycle_node.md)・[P18](lessons/P18_testing.md)・[P19](lessons/P19_gazebo_bridge.md)・[P20](lessons/P20_sim_time.md)）
+4. [lessons/README.md](lessons/README.md) — **演習の手順書**（[P01](lessons/P01_observe_nodes.md)・[P02](lessons/P02_topics_and_messages.md)・[P03](lessons/P03_services_params_actions.md)・[P04](lessons/P04_launch_logs_bag.md)・[P05](lessons/P05_create_package.md)・[P06](lessons/P06_pub_sub_timer.md)・[P07](lessons/P07_qos.md)・[P08](lessons/P08_service_client.md)・[P09](lessons/P09_parameters.md)・[P10](lessons/P10_custom_interfaces.md)・[P11](lessons/P11_namespace_remap.md)・[P12](lessons/P12_action_server_client.md)・[P13](lessons/P13_executor_callback_groups.md)・[P14](lessons/P14_launch.md)・[P15](lessons/P15_tf2.md)・[P16](lessons/P16_urdf_xacro_rviz.md)・[P17](lessons/P17_lifecycle_node.md)・[P18](lessons/P18_testing.md)・[P19](lessons/P19_gazebo_bridge.md)・[P20](lessons/P20_sim_time.md)・[P21](lessons/P21_obstacle_avoider.md)・[P22](lessons/P22_color_tracker.md)・[P23](lessons/P23_ros2_control.md)・[P24](lessons/P24_slam.md)・[P25](lessons/P25_nav2.md)・[P26](lessons/P26_nav2_python.md)・[P27](lessons/P27_rosbag_analysis.md)・[P28](lessons/P28_web.md)）
 5. [docs/ros2_tutorial_index.md](docs/ros2_tutorial_index.md) — 公式チュートリアルの索引
 6. [docs/ros2_essentials.md](docs/ros2_essentials.md) — ROS 2 の要点
 7. [docs/dev_workflow.md](docs/dev_workflow.md) — 日常の開発ワークフロー
@@ -216,16 +216,16 @@ style App fill:#1a1a1a,stroke:#fff,color:#fff
 | 18 | P18 | テスト | 3 | 4h | S2〜S3 のノードの単体テスト ＋ launch テスト | [✅](lessons/P18_testing.md) |
 | 19 | P19 | Gazebo とブリッジ | 4 | 6h | P16 のロボットを Gazebo に出現させ、ROS から操作する | [✅](lessons/P19_gazebo_bridge.md) |
 | 20 | P20 | シミュレーション時間 | 2 | 2h | `use_sim_time` の有無で挙動を比較する | [✅](lessons/P20_sim_time.md) |
-| 21 | P21 | センサ処理と制御ループ | 3 | 5h | LiDAR で障害物を避けて走るノード | 🔲 |
-| 22 | P22 | カメラ画像処理 | 3 | 5h | 色付きの物体を検出して追うノード | 🔲 |
-| 23 | P23 | ros2_control | 5 | 8h | 差動二輪を `diff_drive_controller` で制御する構成 | 🔲 |
-| 24 | P24 | SLAM | 3 | 4h | 迷路ワールドの地図 | 🔲 |
-| 25 | P25 | Nav2 の起動と設定 | 5 | 10h | 地図上でゴールを指定して自律移動させる構成 | 🔲 |
-| 26 | P26 | Nav2 を Python から操作 | 3 | 4h | 複数地点を巡回するノード | 🔲 |
-| 27 | P27 | rosbag2 の記録と解析 | 3 | 5h | 走行を記録し、軌跡と速度をグラフ化するツール | 🔲 |
-| 28 | P28 | Web 連携 | 4 | 8h | ブラウザからロボットを操作・監視する画面 | 🔲 |
+| 21 | P21 | センサ処理と制御ループ | 3 | 5h | LiDAR で障害物を避けて走るノード | [✅](lessons/P21_obstacle_avoider.md) |
+| 22 | P22 | カメラ画像処理 | 3 | 5h | 色付きの物体を検出して追うノード | [✅](lessons/P22_color_tracker.md) |
+| 23 | P23 | ros2_control | 5 | 8h | 差動二輪を `diff_drive_controller` で制御する構成 | [✅](lessons/P23_ros2_control.md) |
+| 24 | P24 | SLAM | 3 | 4h | 迷路ワールドの地図 | [✅](lessons/P24_slam.md) |
+| 25 | P25 | Nav2 の起動と設定 | 5 | 10h | 地図上でゴールを指定して自律移動させる構成 | [✅](lessons/P25_nav2.md) |
+| 26 | P26 | Nav2 を Python から操作 | 3 | 4h | 複数地点を巡回するノード | [✅](lessons/P26_nav2_python.md) |
+| 27 | P27 | rosbag2 の記録と解析 | 3 | 5h | 走行を記録し、軌跡と速度をグラフ化するツール | [✅](lessons/P27_rosbag_analysis.md) |
+| 28 | P28 | Web 連携 | 4 | 8h | ブラウザからロボットを操作・監視する画面 | [✅](lessons/P28_web.md) |
 
-手順書の列: ✅ 作成済み / 🔲 未作成（取り組む演習の少し先まで、順に作っていく）
+手順書の列: ✅ 作成済み（全 28 演習）
 
 ### 3.3 発展課題（任意）
 
@@ -442,9 +442,9 @@ sim_ros2_v1/
 | 環境構築（STEP 1〜5） | 手順とファイルは完成。実機（macOS Apple Silicon）でビルド・起動・`ros2 doctor` まで確認済み |
 | GUI 表示 | 画面を出す仕組み（Xvfb・x11vnc・noVNC）の起動は実機で確認済み。turtlesim の表示は確認中 |
 | 学習計画 | 全 28 演習の一覧と詳細が完成（[docs/learning_plan.md](docs/learning_plan.md)） |
-| 手順書 | P01〜P20 を作成済み（[lessons/](lessons/README.md)） |
+| 手順書 | 全 28 演習（P01〜P28）を作成済み（[lessons/](lessons/README.md)） |
 | 自作パッケージ | 未着手（P05 から作り始める） |
-| 環境への追加が必要なもの | P22 の `cv_bridge`、P23 の ros2_control 一式（[学習計画 7 章](docs/learning_plan.md#7-学習環境への追加が必要なもの)） |
+| 環境への追加が必要なもの | P23 の ros2_control 一式と、P27 で使う Mac 側の Python ライブラリ（[学習計画 7 章](docs/learning_plan.md#7-学習環境への追加が必要なもの)） |
 
 ---
 
@@ -483,3 +483,4 @@ sim_ros2_v1/
 | 2026-12-31 | P10 の手順書 [lessons/P10_custom_interfaces.md](lessons/P10_custom_interfaces.md) を追加（完成したファイルは載せていない）。学習計画の P10 のつまずきどころを実機の結果に合わせて訂正 |
 | 2027-01-01 | P11 の手順書 [lessons/P11_namespace_remap.md](lessons/P11_namespace_remap.md) を追加（完成コードは載せていない）。ステージ 2（P05〜P11）の手順書がそろった |
 | 2027-01-01 | P12〜P20 の手順書 9 本を追加（完成コードは載せていない）。ステージ 3（P12〜P18）がそろい、ステージ 4 は P20 まで。手順書の作成で確かめた動作に合わせ、学習計画（2.4 版）・開発ワークフロー・要点・トラブルシューティングの説明も訂正 |
+| 2027-01-01 | P21〜P28 の手順書 8 本を追加（完成コードは載せていない）。全 28 演習の手順書がそろった。手順書の作成で確かめた動作に合わせ、学習計画（2.5 版）・開発ワークフロー・要点・セットアップガイド・トラブルシューティングと、P07 の説明も訂正。環境では `init: true`・`up.sh` のポート確認・`.gitignore` の `node_modules/` を追加 |

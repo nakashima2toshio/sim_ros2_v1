@@ -11,7 +11,7 @@
 | 対応する公式チュートリアル | Using quality-of-service settings for lossy networks（概念は Concepts — Quality of Service） |
 
 **目的:** 「トピックは見えるのに、データが来ない」状態を**自分で起こし、自分で直す**。
-S4 で LiDAR などのセンサを扱うと必ず出会うので、ここで一度経験しておく。
+LiDAR などのセンサを扱うと出会いやすいので、ここで一度経験しておく。
 
 **コードは自分で書く。** 本書に載せるのは、条件・使う API・段階的なヒントまでで、完成したコードは載せない。
 
@@ -502,8 +502,9 @@ ros2 run sim_nodes_py qos_subscriber
 
 **期待される結果（ターミナル B）:** Step 4 と同じ警告が出て、何も届かない。
 
-**S4 で `/scan` を受け取るときに起きるのが、これである。** 数だけを渡す `10` のような書き方は
-`RELIABLE` になるので、P06 と同じ書き方のままでは届かない。
+**センサのデータを受け取るときに起きやすいのが、これである。** 数だけを渡す `10` のような書き方は
+`RELIABLE` になるので、送る側が `BEST_EFFORT` だと、P06 と同じ書き方のままでは届かない。
+（S4 で使う Gazebo のブリッジは、既定では `RELIABLE` で送る。[P21](P21_obstacle_avoider.md) で確かめる。）
 
 ### 6.2 直す
 
@@ -661,3 +662,4 @@ ros2 run sim_nodes_py qos_subscriber --ros-args -p durability:=transient_local -
 | 日付 | 内容 |
 |---|---|
 | 2026-12-31 | 初版。条件を満たす 2 つのノードをコンテナの一時的なワークスペースで動かし、Reliability と Durability の組み合わせ・警告の文言・`ros2 topic info` / `echo` / `param set` の結果・Depth ごとに届く数・エラー文を確認済み（rclpy 7.1.12、`rmw_fastrtps_cpp` 8.4.4。コードは載せない方針のため省略）。多数のノードを同時に動かした測定では、受け取る側が 3 秒の間に 1 件も受け取らないことが 1 回あり、負荷を下げて繰り返した 4 回では起きなかった。PyCharm での操作は未確認 |
+| 2027-01-01 | 「S4 の `/scan` で必ず起きる」という趣旨の説明を訂正（P21 で確認。Gazebo のブリッジは、既定では `/scan` を `RELIABLE` で送る） |

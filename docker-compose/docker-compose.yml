@@ -30,6 +30,10 @@ services:
     container_name: sim_ros2_v1_ros2
     hostname: ros2
 
+    # 終わったのに片付けられないプロセス（ゾンビ）を回収する係を、コンテナの先頭で動かす。
+    # 無いと、ros2 launch などを止めるたびに残骸がたまっていく。
+    init: true
+
     # Gazebo は共有メモリを多く使う。既定の 64MB では起動に失敗することがある。
     shm_size: "2gb"
 
