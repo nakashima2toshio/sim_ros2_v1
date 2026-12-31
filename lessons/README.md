@@ -20,7 +20,8 @@
 | P07 | QoS の実験 | 2 | [P07_qos.md](P07_qos.md) |
 | P08 | サービスのサーバとクライアント | 2 | [P08_service_client.md](P08_service_client.md) |
 | P09 | パラメータ | 2 | [P09_parameters.md](P09_parameters.md) |
-| P10〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
+| P10 | カスタムインターフェース | 3 | [P10_custom_interfaces.md](P10_custom_interfaces.md) |
+| P11〜P28 | （[学習計画 4 章](../docs/learning_plan.md#4-演習プログラム一覧項目順番難易度)を参照） | — | 未作成 |
 
 手順書は、取り組む演習の少し先まで作っていく。
 
