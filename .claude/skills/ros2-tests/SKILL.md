@@ -21,8 +21,8 @@ description: >-
 ## 2. 実行
 
 ```bash
-# Mac（tests/ を作った後）
-uv run pytest tests -q
+# Mac（tests/ を作った後）。python -m を付けないと tools が見つからないことがある
+uv run python -m pytest tests -q
 ```
 
 ```bash

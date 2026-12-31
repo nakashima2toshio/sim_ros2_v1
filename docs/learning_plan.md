@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| Version | 2.4（2027-01-01 更新。2026-10-04 に全面改訂） |
+| Version | 2.5（2027-01-01 更新。2026-10-04 に全面改訂） |
 | 対象 | ROS 2 **Jazzy Jalisco** / Gazebo **Harmonic** |
 | 実装言語 | **Python（rclpy）のみ** |
 | 実行環境 | [セットアップガイド](setup_guide.md) の Docker 環境（学習準備 STEP 1〜5 の完了が前提） |
@@ -641,7 +641,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | `obstacle_avoider`：`/scan` の前方の最小距離で減速・旋回を判断し、`/cmd_vel` を出す。停止距離はパラメータ |
 | 学ぶ技術 | `sensor_msgs/LaserScan`（角度とインデックスの対応・`inf` / `nan` の扱い） / `nav_msgs/Odometry` / センサ用 QoS |
 | 到達確認 | 迷路ワールドで壁にぶつからずに走り続ける |
-| つまずきどころ | `/scan` を RELIABLE で購読して何も来ない（P07 の復習）。`ranges` に `inf` が入る |
+| つまずきどころ | `ranges` に `inf` が入る。0 番目は正面ではなく真後ろである。左右を毎回比べ直すと、角で首を振り続けて出られない。このプロジェクトのブリッジは `/scan` を RELIABLE で送るので、購読側の QoS を間違えても動いてしまう（BEST_EFFORT で送るセンサに変えると届かなくなる。P07 の復習） |
 | 参考 | — |
 
 #### P22 カメラ画像処理 ★3
@@ -653,7 +653,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 学ぶ技術 | `cv_bridge`（`imgmsg_to_cv2` / `cv2_to_imgmsg`） / OpenCV の色空間変換とマスク / `message_filters.ApproximateTimeSynchronizer`（画像と odom の同期） |
 | 到達確認 | ワールドに置いた色付きの箱の方向へロボットが向く |
 | つまずきどころ | エンコーディング（`bgr8` / `rgb8`）の取り違え。画像トピックは帯域が大きく、M2 では処理が追いつかない → 解像度とフレームレートを下げる |
-| 参考 | — （**`cv_bridge` は現在の環境に未導入**。7 章参照） |
+| 参考 | — （`cv_bridge` と OpenCV は現在の環境に導入済み） |
 
 #### P23 ros2_control ★5
 
@@ -663,7 +663,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | `sim_control` パッケージ：URDF への `<ros2_control>` タグ追加、`gz_ros2_control` プラグイン、`diff_drive_controller` と `joint_state_broadcaster` の YAML、spawner を含む launch |
 | 学ぶ技術 | `controller_manager` / ハードウェアインターフェース / `ros2 control list_controllers` / `diff_drive_controller` |
 | 到達確認 | P19 の Gazebo DiffDrive プラグインを外し、`diff_drive_controller` 経由で同じように操作できる |
-| つまずきどころ | ⚠️ **Jazzy の `diff_drive_controller` は `geometry_msgs/TwistStamped` しか受けない。** `teleop_twist_keyboard` や自作ノードが `Twist` を出していると、繋がらず**エラーも出ない**。`ros2 topic info -v` で型を確認する |
+| つまずきどころ | ⚠️ **Jazzy の `diff_drive_controller` は `geometry_msgs/TwistStamped` しか受けない。** `teleop_twist_keyboard` や自作ノードが `Twist` を出していると、繋がらず**エラーも出ない**。`ros2 topic info -v` で型を確認する。シミュレーションで `TwistStamped` を出す側には `use_sim_time:=true` も要る（無いと、指令をやめてもロボットが止まらない） |
 | 参考 | — （**ros2_control 一式は現在の環境に未導入**。7 章参照） |
 
 > **S5 の必須前提ではない。** 時間がかかる場合は P24 へ進み、後から戻ってよい（3.3 節）。
@@ -678,7 +678,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | `sim_navigation` パッケージ：`slam_toolbox`（online async）の設定と launch。P21 の自動走行または手動操作で迷路を走らせて地図を作り、保存する |
 | 学ぶ技術 | `slam_toolbox` / `map → odom` の TF / `nav_msgs/OccupancyGrid` / `map_saver_cli` |
 | 到達確認 | 保存した地図（`.pgm` / `.yaml`）が迷路の形になっている |
-| つまずきどころ | `use_sim_time` の不一致（P20）。TF ツリーに `odom → base_footprint` が無いと動かない |
+| つまずきどころ | TF ツリーに `odom → base_footprint` が無いと、`slam_toolbox` は `active` のままで `/map` が出ない（エラーは出ず、INFO のログだけが手がかり）。`use_sim_time` の不一致（P20）は地図作りの間は表に出にくいが、P25 のために揃えておく |
 | 参考 | `slam_toolbox` の README |
 
 #### P25 Nav2 の起動と設定 ★5
@@ -689,7 +689,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | `sim_navigation` に Nav2 の パラメータ YAML と launch を追加。P24 の地図で AMCL による自己位置推定 → RViz2 の「2D Goal Pose」で移動 |
 | 学ぶ技術 | `nav2_bringup` / AMCL / global・local costmap / planner・controller・behavior サーバ / `lifecycle_manager`（P17） / BT Navigator |
 | 到達確認 | RViz2 でゴールを指定すると、障害物を避けて到達する |
-| つまずきどころ | ⚠️ **P23 の ros2_control と組み合わせる場合、Nav2 側で `enable_stamped_cmd_vel: true` を設定する**（Jazzy の Nav2 は既定で `Twist` を出すため、`TwistStamped` を待つ `diff_drive_controller` に届かない）。パラメータ YAML が数百行あり、どこを変えるべきか分からなくなる → 既定の `nav2_params.yaml` を起点に差分だけ変える |
+| つまずきどころ | ⚠️ **P23 の ros2_control と組み合わせる場合、Nav2 側で `enable_stamped_cmd_vel: true` を設定する**（Jazzy の Nav2 は既定で `Twist` を出すため、`TwistStamped` を待つ `diff_drive_controller` に届かない）。パラメータ YAML が数百行あり、どこを変えるべきか分からなくなる → 既定の `nav2_params.yaml` を起点に差分だけ変える。起動してから約 60 秒以内に初期位置を教えないと、Nav2 が起動をあきらめる（起動し直しが要る）。Nav2 付属の RViz2 の画面では、「2D Goal Pose」に当たるボタンの名前が「Nav2 Goal」である |
 | 参考 | `nav2_bringup`（同梱の `nav2_params.yaml`）、[Nav2 公式](https://docs.nav2.org/) |
 
 #### P26 Nav2 を Python から操作 ★3
@@ -700,7 +700,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 作るもの | `patrol`：複数の地点を順に巡回し、各地点到着時にログを出す。途中で中断もできる |
 | 学ぶ技術 | `nav2_simple_commander.robot_navigator.BasicNavigator` / `setInitialPose` / `waitUntilNav2Active` / `goToPose` / `followWaypoints` / `isTaskComplete` / `getFeedback` / `cancelTask` |
 | 到達確認 | 起動するだけでロボットが 4 地点を巡回して戻ってくる |
-| つまずきどころ | 初期位置を設定しないと AMCL が収束せず、Nav2 が待ち続ける |
+| つまずきどころ | 初期位置を設定しないと `map` の座標系ができず、Nav2 の起動が終わらない。`waitUntilNav2Active()` を省くと、準備ができる前に頼んで `goToPose` が断られる。途中の場所で起動し直すと、「原点にいる」という間違った初期位置を送ってしまう |
 | 参考 | `nav2_simple_commander` の examples |
 
 ### S6: 記録・解析・連携
@@ -721,7 +721,7 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 | 項目 | 内容 |
 |---|---|
 | 目的 | ROS 2 の外側のシステムから、ロボットを操作・監視する |
-| 作るもの | rosbridge → FastAPI → React の構成で、現在位置の表示・巡回開始ボタン（P26 を呼ぶ）・緊急停止ボタンを持つ画面 |
+| 作るもの | rosbridge → FastAPI → React の構成で、現在位置の表示・巡回開始ボタン（P26 と同じ地点を Nav2 に頼む）・緊急停止ボタンを持つ画面 |
 | 学ぶ技術 | `rosbridge_suite`（WebSocket） / FastAPI からの購読・アクション呼び出し / React での表示 |
 | 到達確認 | ブラウザのボタンで巡回が始まり、地図上に現在位置が表示される |
 | つまずきどころ | React から rosbridge を直接叩く構成にすると、認証・型・接続管理が散らばる → FastAPI に集約する |
@@ -744,17 +744,19 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 
 ## 7. 学習環境への追加が必要なもの
 
-現在の Docker イメージ（`docker-compose/Dockerfile`）で、本計画の **P01〜P21・P24〜P28 は実行できる**。
-次の 2 演習は**追加パッケージが必要**である。
+現在の Docker イメージ（`docker-compose/Dockerfile`）で、本計画の **P23 以外は実行できる**。
+次の演習は**追加が必要**である（P27 は Mac 側だけ）。
 
 | 演習 | 必要なもの | 追加方法 | 現在の状況 |
 |---|---|---|---|
-| P22 | `cv_bridge`（OpenCV 連携） | `ros-jazzy-cv-bridge`（`perception` バリアントに含まれ、`desktop` には含まれない） | ❌ 未導入 |
 | P23 | ros2_control 一式 | `ros-jazzy-ros2-control` / `ros-jazzy-ros2-controllers` / `ros-jazzy-gz-ros2-control` | ❌ 未導入 |
-| P27（ホスト側） | ROS 非依存の bag 読み出しライブラリ | ホストの `pyproject.toml` に追加（例: MCAP の Python ライブラリ） | ❌ 未導入 |
+| P27（ホスト側） | ROS 非依存の bag 読み出しとグラフのライブラリ | ホストの `pyproject.toml` に `mcap` / `mcap-ros2-support` / `pandas` / `matplotlib`（テスト用に `pytest`）を追加 | ❌ 未導入 |
 
-> Dockerfile は**まだ変更していない**。追加するとイメージの再ビルド（20〜40 分）が必要になるため、
-> P22 に着手する時点でまとめて追加することを推奨する。
+> Dockerfile は**まだ変更していない**。P23 に着手するときに、手順書（[P23](../lessons/P23_ros2_control.md)）のとおりに追加する。
+> 追加されるパッケージのダウンロードは、検証時は約 5 MB だった。Dockerfile の**最後に行を足す**形なら、前の層のキャッシュを使える。
+> キャッシュが無いと、全体の再ビルド（20〜40 分）になる。
+>
+> P22 の `cv_bridge`（4.1.0）と OpenCV（4.6.0）は、現在のイメージに入っていることをコンテナで確認した。
 
 逆に、**環境に同梱済みで演習の参考になるサンプル**は次のとおり（`ros-jazzy-desktop` の構成を確認済み）。
 
@@ -937,7 +939,7 @@ S1 で CLI に慣れておくのはこのためである。
 
 - 各演習の目安時間（経験則による見積もり）
 - M2（CPU 実行）での Gazebo + Nav2 の実用的な速度（セットアップガイド 5.3 の目安値も未実測）
-- P22・P23 で追加するパッケージが arm64 で提供されているか
+- P23 のための Dockerfile の変更と、イメージの再ビルド（パッケージが arm64 で提供されていて動くことは、検証用のコンテナで確認済み）
 
 ---
 
@@ -951,3 +953,4 @@ S1 で CLI に慣れておくのはこのためである。
 | 2026-12-31 | 2.2 | P07 のつまずきどころを訂正。「エラーが出ない」としていたが、Jazzy の rclpy は QoS が合わないと WARN を 1 回出すため |
 | 2026-12-31 | 2.3 | P10 のつまずきどころを訂正。「使う側を再ビルドし忘れる」としていたが、Python のノードは再ビルドしなくても、起動し直せば新しい型を使うため |
 | 2027-01-01 | 2.4 | つまずきどころと到達確認を、手順書の作成で確かめた動作に合わせて訂正。P14：`--symlink-install` なら launch の編集に再ビルドは要らない。P16：`inertial` を省くと link が消え、床をすり抜けるのは `collision` を省いたとき。P18：終了コードが 0 になる条件。P12 の到達確認：クライアントが終わるだけではキャンセルされず、要求が必要であることを明記 |
+| 2027-01-01 | 2.5 | P21〜P27 のつまずきどころと 7 章を、手順書の作成で確かめた動作に合わせて訂正。P21：このブリッジは `/scan` を RELIABLE で送る。P22：`cv_bridge` は導入済み。P23：`use_sim_time` も要る。P24：TF が無いときは地図が出ないだけで、エラーは出ない。P25：初期位置は約 60 秒以内。P26：準備を待たないと断られる。P27：Mac 側に足すライブラリ名。P28 の「作るもの」は、巡回開始ボタンが P26 のプログラムを呼ぶのではなく、同じ地点を Nav2 に直接頼む形に改めた |

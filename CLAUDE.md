@@ -47,7 +47,7 @@ agents と skills はここを参照する。同じ内容を他のファイル�
 |---|---|---|
 | `ros2_ws/src/` | 自作の ROS 2 パッケージ | P05 から作る |
 | `docs/` | 計画・環境・リファレンス | あり |
-| `lessons/` | 演習の手順書 | 一部作成済み（一覧は [lessons/README.md](lessons/README.md)） |
+| `lessons/` | 演習の手順書 | 全 28 演習を作成済み（一覧は [lessons/README.md](lessons/README.md)） |
 | `tools/` | ROS に依存しない解析ツール | P27 で作る（未作成） |
 | `tests/` | `tools/` のテスト | 未作成 |
 

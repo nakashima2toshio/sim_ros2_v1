@@ -235,7 +235,7 @@ ros2 bag play bags/run01 -l        # ループ再生
 
 ```bash
 # ホスト側
-uv run python -m tools.report --bag bags/run01 --out reports/run01
+uv run python -m tools.report --bag ros2_ws/bags/run01 --out out/run01
 ```
 
 この分離の理由は [セットアップガイド 8.3](setup_guide.md#83-ros-依存--非依存の分離方針) を参照。
@@ -247,7 +247,7 @@ uv run python -m tools.report --bag bags/run01 --out reports/run01
 ### 5.1 ホスト側（ROS 非依存・高速）
 
 ```bash
-uv run pytest tests -q
+uv run python -m pytest tests -q
 uv run ruff check .
 ```
 
@@ -280,3 +280,4 @@ colcon test-result --verbose            # ★ 結果の詳細（これを見な�
 |---|---|
 | 2026-08-04 | 初版。README から開発ワークフローを分離して作成 |
 | 2027-01-01 | 1.2 の launch・YAML の説明を、P14 で確かめた動作に合わせて訂正（`--symlink-install` なら、中身の編集に再ビルドは要らない） |
+| 2027-01-01 | 4.3 の解析コマンドのパス（Mac から見た bag の場所と、Git に入らない出力先）と、5.1 の pytest の呼び方を、P27 で確かめた形に訂正（`uv run pytest` では、環境変数 `PYTHONPATH` に `.` が無いと `tools` が見つからない。`python -m` を付ければどちらでも通る） |
