@@ -50,6 +50,7 @@ agents と skills はここを参照する。同じ内容を他のファイル�
 | `lessons/` | 演習の手順書 | 全 28 演習を作成済み（一覧は [lessons/README.md](lessons/README.md)） |
 | `tools/` | ROS に依存しない解析ツール | P27 で作る（未作成） |
 | `tests/` | `tools/` のテスト | 未作成 |
+| `web/` | P28 の Web アプリケーション（`backend/` と `frontend/`） | P28 で作る（未作成） |
 
 **ROS に依存する処理（`ros2_ws/src/`）と、純粋な計算（`tools/`）を分ける**
 （[セットアップガイド 8.3](docs/setup_guide.md#83-ros-依存--非依存の分離方針)）。

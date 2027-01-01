@@ -754,6 +754,9 @@ sim_ros2_v1/
 ├── lessons/                 # 演習の手順書（コマンド・期待される結果）※全 28 演習を作成済み
 ├── tools/                   # ROS 非依存の Python ツール（rosbag 解析など）※未作成
 ├── tests/                   # tools/ の pytest（ROS 不要・ホストで実行）※未作成
+├── web/                     # P28 の Web アプリケーション（ホストで実行）※P28 で作る（未作成）
+│   ├── backend/             #   FastAPI
+│   └── frontend/            #   React（Vite）
 ├── docs/                    # 本書（setup_guide.md）・学習計画・リファレンス
 ├── .env.example             # 環境変数のひな形（cp して .env にする）
 ├── pyproject.toml           # ホスト側ツールの依存定義
@@ -770,6 +773,7 @@ sim_ros2_v1/
 | `tools/` | rosbag 解析・軌跡計算・レポート生成 | ホスト |
 | `scripts/` | 定型操作の短縮 | ホスト |
 | `tests/` | `tools/` の単体テスト | ホスト |
+| `web/` | P28 の Web アプリケーション（`backend/` が FastAPI、`frontend/` が React） | ホスト |
 | `docs/` | 設計と計画のドキュメント | — |
 
 ### 8.3 ROS 依存 / 非依存の分離方針
@@ -806,6 +810,9 @@ style Host fill:#1a1a1a,stroke:#fff,color:#fff
 この分離により、ロジック部分は**コンテナを起動せずにホストでテストできる**。
 FastAPI におけるルーター層とサービス層の分離と同じ考え方であり、
 CI も ROS 環境なしで回せるようになる。
+
+`web/`（P28）もホストで動かし、`rclpy` を import しない。ROS 2 とは、コンテナで動く rosbridge を通してやり取りする
+（[P28 の手順書](../lessons/P28_web.md)）。
 
 ---
 
@@ -849,3 +856,4 @@ CI も ROS 環境なしで回せるようになる。
 | 2026-12-31 | 7 章の作法 3 を訂正。型を変えた後は、使う側のノードを起動し直す（再ビルドが要るのは C++ のノード） |
 | 2027-01-01 | ポートの表を P28 の手順書に合わせて訂正（FastAPI は Mac で動かすので、8000 の公開は要らない） |
 | 2027-01-01 | `docker-compose.yml` に `init: true` を追加（終わったプロセスが残り続けるのを防ぐ）。`up.sh` のポート確認を、9090（有効にしたときだけ）と、コンテナの起動中にも効くように変更。`.gitignore` に `node_modules/` を追加。名前とポートを変えた一時的なコンテナで、実機で確認済み |
+| 2027-01-01 | 8 章の構成に、P28 で作る `web/` を追加 |
