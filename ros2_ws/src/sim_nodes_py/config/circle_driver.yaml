@@ -1,0 +1,4 @@
+/circle_driver:
+  ros__parameters:
+    angular_speed: 1.5
+    linear_speed: 3.0
