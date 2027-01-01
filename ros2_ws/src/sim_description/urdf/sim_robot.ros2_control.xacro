@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!-- P23: ros2_control で車輪を回すための設定。use_ros2_control:=true のときだけ読まれる。 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- 関節との窓口。実機に移るときは、この <plugin> だけを取り替える。 -->
+  <ros2_control name="sim_robot_wheels" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="left_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <!-- controller_manager を、Gazebo のプロセスの中で動かす。 -->
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find sim_control)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+</robot>

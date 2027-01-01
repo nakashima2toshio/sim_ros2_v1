@@ -2,4 +2,14 @@
 name = "sim-ros2-v1"
 version = "0.1.0"
 requires-python = ">=3.12.2"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "mcap>=1.7.0",
+    "mcap-ros2-support>=0.7.0",
+    "pandas>=3.1.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

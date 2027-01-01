@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #222;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+}
+
+canvas {
+  max-width: 100%;
+  border: 1px solid #999;
+  background: #bebebe;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+}
+
+dd {
+  margin: 0;
+}
+
+button {
+  display: block;
+  width: 220px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #888;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.stop {
+  padding: 20px;
+  border-color: #900;
+  background: #d00000;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.bad {
+  color: #c00000;
+  font-weight: bold;
+}
+
+.map {
+  position: relative;
+}
+
+.map canvas {
+  display: block;
+  box-sizing: border-box;
+}
+
+.map .robot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: none;
+}

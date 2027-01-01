@@ -2,24 +2,34 @@
 <!-- P19: Gazebo だけが読む設定。RViz2 は読み飛ばす。寸法は sim_robot.urdf.xacro の値を使う。 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- 差動二輪の駆動。/odom と odom → base_footprint の TF も送る。 -->
-  <gazebo>
-    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
-      <left_joint>left_wheel_joint</left_joint>
-      <right_joint>right_wheel_joint</right_joint>
-      <wheel_separation>${wheel_separation}</wheel_separation>
-      <wheel_radius>${wheel_radius}</wheel_radius>
-      <topic>cmd_vel</topic>
-      <odom_topic>odom</odom_topic>
-      <tf_topic>tf</tf_topic>
-      <frame_id>odom</frame_id>
-      <child_frame_id>base_footprint</child_frame_id>
-    </plugin>
+  <!-- P23: true にすると、DiffDrive の代わりに ros2_control で動かす。
+       1 組の車輪を取り合うので、両方は入れない。 -->
+  <xacro:arg name="use_ros2_control" default="false"/>
 
-    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
-      <topic>joint_states</topic>
-    </plugin>
-  </gazebo>
+  <xacro:if value="$(arg use_ros2_control)">
+    <xacro:include filename="$(find sim_description)/urdf/sim_robot.ros2_control.xacro"/>
+  </xacro:if>
+
+  <xacro:unless value="$(arg use_ros2_control)">
+    <!-- 差動二輪の駆動。/odom と odom → base_footprint の TF も送る。 -->
+    <gazebo>
+      <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+        <left_joint>left_wheel_joint</left_joint>
+        <right_joint>right_wheel_joint</right_joint>
+        <wheel_separation>${wheel_separation}</wheel_separation>
+        <wheel_radius>${wheel_radius}</wheel_radius>
+        <topic>cmd_vel</topic>
+        <odom_topic>odom</odom_topic>
+        <tf_topic>tf</tf_topic>
+        <frame_id>odom</frame_id>
+        <child_frame_id>base_footprint</child_frame_id>
+      </plugin>
+
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <topic>joint_states</topic>
+      </plugin>
+    </gazebo>
+  </xacro:unless>
 
   <gazebo reference="lidar_link">
     <sensor name="lidar" type="gpu_lidar">

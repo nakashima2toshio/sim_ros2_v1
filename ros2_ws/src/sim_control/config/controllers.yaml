@@ -1,0 +1,26 @@
+# 「この名前を頼まれたら、この種類の部品を使う」という対応。
+controller_manager:
+  ros__parameters:
+    update_rate: 100    # 1 秒に 100 回、読む → 計算 → 書く
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+
+    # sim_robot.urdf.xacro の寸法と揃える。
+    wheel_separation: 0.23
+    wheel_radius: 0.05
+
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    enable_odom_tf: true
+
+    # 指令がこの秒数だけ途絶えたら止まる。DiffDrive プラグインには無い働き。
+    cmd_vel_timeout: 0.5

@@ -45,12 +45,12 @@ agents と skills はここを参照する。同じ内容を他のファイル�
 
 | 場所 | 内容 | 状態 |
 |---|---|---|
-| `ros2_ws/src/` | 自作の ROS 2 パッケージ | P05〜P20 を作成済み（`sim_nodes_py`・`sim_interfaces`・`sim_bringup`・`sim_description`・`sim_gazebo`） |
+| `ros2_ws/src/` | 自作の ROS 2 パッケージ | P05〜P27 を作成済み（`sim_nodes_py`・`sim_interfaces`・`sim_bringup`・`sim_description`・`sim_gazebo`・`sim_control`・`sim_navigation`） |
 | `docs/` | 計画・環境・リファレンス | あり |
 | `lessons/` | 演習の手順書 | 全 28 演習を作成済み（一覧は [lessons/README.md](lessons/README.md)） |
-| `tools/` | ROS に依存しない解析ツール | P27 で作る（未作成） |
-| `tests/` | `tools/` のテスト | 未作成 |
-| `web/` | P28 の Web アプリケーション（`backend/` と `frontend/`） | P28 で作る（未作成） |
+| `tools/` | ROS に依存しない解析ツール | P27 の `bag_reader`・`report` を作成済み |
+| `tests/` | `tools/` のテスト | 作成済み（`uv run python -m pytest tests`） |
+| `web/` | P28 の Web アプリケーション（`backend/` と `frontend/`） | 作成済み |
 
 **ROS に依存する処理（`ros2_ws/src/`）と、純粋な計算（`tools/`）を分ける**
 （[セットアップガイド 8.3](docs/setup_guide.md#83-ros-依存--非依存の分離方針)）。
