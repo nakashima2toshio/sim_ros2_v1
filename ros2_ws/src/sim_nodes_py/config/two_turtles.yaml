@@ -1,0 +1,9 @@
+/turtle1/circle_driver:
+  ros__parameters:
+    linear_speed: 3.0
+    angular_speed: 1.5
+
+/turtle2/circle_driver:
+  ros__parameters:
+    linear_speed: 1.0
+    angular_speed: 1.0

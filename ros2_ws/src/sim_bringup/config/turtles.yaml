@@ -1,0 +1,8 @@
+# 亀ごとに違う値。起動のたびに変えたい速さは、launch の引数 speed で渡す。
+/turtle1/circle_driver:
+  ros__parameters:
+    angular_speed: 1.0
+
+/turtle2/circle_driver:
+  ros__parameters:
+    angular_speed: 2.0
