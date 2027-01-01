@@ -40,6 +40,11 @@ setup(
             'static_frame = sim_nodes_py.static_frame:main',
             'managed_publisher = sim_nodes_py.managed_publisher:main',
             'clock_check = sim_nodes_py.clock_check:main',
+            'obstacle_avoider = sim_nodes_py.obstacle_avoider:main',
+            'color_tracker = sim_nodes_py.color_tracker:main',
+            'patrol = sim_nodes_py.patrol:main',
+            'patrol_wp = sim_nodes_py.patrol_wp:main',
+            'bag_recorder = sim_nodes_py.bag_recorder:main',
         ],
     },
 )

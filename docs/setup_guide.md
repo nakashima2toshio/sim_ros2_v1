@@ -18,7 +18,7 @@
 > STEP 1〜5 の手順とファイルは作成済み。macOS (Apple Silicon) の実機では、
 > **イメージのビルド・コンテナ起動・`ros2 doctor`（C1）まで確認済み**。
 > GUI 表示（C2 以降）は確認中である。
-> `ros2_ws/src/` には P05〜P20 のプログラムがあり、続きは学習フェーズで作っていく。
+> `ros2_ws/src/` には P05〜P27 のプログラム、`tools/` に P27 の解析ツール、`web/` に P28 の Web アプリケーションがある。
 > 確認状況は「[2.3 準備フェーズのチェックリスト](#23-準備フェーズのチェックリスト)」と
 > 「[4.7 チェックリスト](#47-チェックリスト)」で管理する。
 
@@ -210,6 +210,7 @@ Docker Desktop の設定で、**メモリを 8GB 以上、ディスクを 32GB �
 | デスクトップ一式 | `ros-jazzy-desktop`（RViz2 / rqt / turtlesim / demo_nodes_py を含む） |
 | シミュレータ | `ros-jazzy-ros-gz`（Gazebo Harmonic 連携。`gz sim` 本体を含む） |
 | 自律走行 | `ros-jazzy-navigation2`, `ros-jazzy-nav2-bringup`, `ros-jazzy-slam-toolbox` |
+| ロボットの制御 | `ros-jazzy-ros2-control`, `ros-jazzy-ros2-controllers`, `ros-jazzy-gz-ros2-control`（P23 で使用） |
 | 可視化ブリッジ | `ros-jazzy-foxglove-bridge`（Foxglove 用）, `ros-jazzy-rosbridge-suite`（Web UI 用） |
 | GUI 転送 | `xvfb` + `fluxbox` + `x11vnc` + `novnc` + `websockify` |
 | 開発補助 | `python3-colcon-common-extensions`, `python3-rosdep`, `ros-jazzy-ros2doctor`, `debugpy` |
@@ -242,7 +243,7 @@ Docker Desktop の設定で、**メモリを 8GB 以上、ディスクを 32GB �
 | 6080 | noVNC（ブラウザで RViz2 / Gazebo GUI を表示） | ✅ |
 | 8765 | `foxglove_bridge`（Foxglove Studio 接続用） | ✅ |
 | 5678 | `debugpy`（PyCharm リモートデバッグ用） | ✅ |
-| 9090 | `rosbridge_websocket`（P28 Web 連携で使用） | 🔲 P28 で有効化 |
+| 9090 | `rosbridge_websocket`（P28 Web 連携で使用） | ✅ |
 | 8000 | FastAPI（P28 Web 連携で使用） | 🔲 使わない（P28 では Mac 側で動かす） |
 | 5900 | VNC（x11vnc。noVNC がコンテナ内で使う） | ❌ 公開しない |
 
@@ -251,7 +252,7 @@ Docker Desktop の設定で、**メモリを 8GB 以上、ディスクを 32GB �
 - **5900 はホストに公開しない。** macOS の「画面共有」が 5900 を使っており、公開すると
   `ports are not available ... 5900: bind: address already in use` で起動に失敗する。
   noVNC はコンテナの中で x11vnc に繋ぐので、ブラウザで見る分には不要である。
-- **9090 は P28 まで公開しない。** 8000 は P28 でも公開しなくてよい（FastAPI はコンテナではなく Mac で動かす）。
+- **9090 は P28 で使う。** 8000 は P28 でも公開しなくてよい（FastAPI はコンテナではなく Mac で動かす）。
 - 番号を変えたい場合は `.env` に書く（`./scripts/up.sh` が読み込む）。
 
 `network_mode: host` は macOS の Docker Desktop では機能しないため使わない。
@@ -292,7 +293,7 @@ cd sim_ros2_v1
 
 | 順 | 処理 | 理由 |
 |:-:|---|---|
-| 1 | 公開するポート（6080 / 8765 / 5678。P28 で有効にした後は 9090 も）が空いているか確かめる。自分のコンテナが使っているポートは飛ばす | 使用中なら、使っているアプリと対処を表示して止まる（docs/troubleshooting.md 7.4） |
+| 1 | 公開するポート（6080 / 8765 / 5678 / 9090）が空いているか確かめる。自分のコンテナが使っているポートは飛ばす | 使用中なら、使っているアプリと対処を表示して止まる（docs/troubleshooting.md 7.4） |
 | 2 | イメージが無ければビルドする（初回のみ・20〜40 分） | そのまま `up` すると Docker Hub に取りに行き、紛らわしい `pull access denied` が出る |
 | 3 | コンテナを起動する | リポジトリ直下の `.env` があれば、その設定で起動する |
 
@@ -746,15 +747,15 @@ sim_ros2_v1/
 │   ├── docker-compose.yml   #   ボリューム・ポート・環境変数
 │   └── entrypoint.sh        #   GUI 起動と source の自動化
 ├── ros2_ws/                 # 【STEP 5】ROS 2 ワークスペース
-│   └── src/                 #   自作パッケージ（学習の主戦場・現在は P20 まで）
+│   └── src/                 #   自作パッケージ（学習の主戦場。P05〜P27）
 ├── scripts/                 # 【STEP 2】定型操作
 │   ├── up.sh / sh.sh        #   起動 / コンテナに入る
 │   ├── build.sh / down.sh   #   ビルド / 停止
 │   └── verify_env.sh        #   動作確認の一括実行（C1〜C5）
 ├── lessons/                 # 演習の手順書（コマンド・期待される結果）※全 28 演習を作成済み
-├── tools/                   # ROS 非依存の Python ツール（rosbag 解析など）※未作成
-├── tests/                   # tools/ の pytest（ROS 不要・ホストで実行）※未作成
-├── web/                     # P28 の Web アプリケーション（ホストで実行）※P28 で作る（未作成）
+├── tools/                   # ROS 非依存の Python ツール（rosbag 解析など）
+├── tests/                   # tools/ の pytest（ROS 不要・ホストで実行）
+├── web/                     # P28 の Web アプリケーション（ホストで実行）
 │   ├── backend/             #   FastAPI
 │   └── frontend/            #   React（Vite）
 ├── docs/                    # 本書（setup_guide.md）・学習計画・リファレンス
@@ -859,3 +860,4 @@ CI も ROS 環境なしで回せるようになる。
 | 2027-01-01 | 8 章の構成に、P28 で作る `web/` を追加 |
 | 2027-01-01 | `ros2_ws/src/` の説明を、P05〜P10 のプログラムを追加した状態に更新 |
 | 2027-01-01 | `ros2_ws/src/` の説明を、P11〜P20 のプログラムを追加した状態に更新 |
+| 2027-01-01 | P21〜P28 のプログラムを追加した状態に更新。イメージに ros2_control 一式を追加し、9090 番のポートを公開した |

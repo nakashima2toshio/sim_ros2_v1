@@ -74,6 +74,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         git vim less curl wget net-tools iputils-ping \
     && rm -rf /var/lib/apt/lists/*
 
+# ---------------------------------------------------------------------------
+# ros2_control（P23）
+# ---------------------------------------------------------------------------
+# 上の RUN に書き足すと、そこから後ろが全部作り直しになるので、いちばん後ろに置く。
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ros-jazzy-ros2-control \
+        ros-jazzy-ros2-controllers \
+        ros-jazzy-gz-ros2-control \
+    && rm -rf /var/lib/apt/lists/*
+
 # Ubuntu 24.04 の Python は外部管理（PEP 668）のため --break-system-packages が必要。
 # コンテナ内の隔離された環境なので問題にならない。
 RUN pip3 install --no-cache-dir --break-system-packages debugpy

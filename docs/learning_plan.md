@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| Version | 2.5（2027-01-01 更新。2026-10-04 に全面改訂） |
+| Version | 2.6（2027-01-01 更新。2026-10-04 に全面改訂） |
 | 対象 | ROS 2 **Jazzy Jalisco** / Gazebo **Harmonic** |
 | 実装言語 | **Python（rclpy）のみ** |
 | 実行環境 | [セットアップガイド](setup_guide.md) の Docker 環境（学習準備 STEP 1〜5 の完了が前提） |
@@ -744,15 +744,15 @@ class P06,P07,P08,P13,P10,P12,P11,P14,P15,P16,P19,P20,P21,P24,P17,P25,P26,P23 de
 
 ## 7. 学習環境への追加が必要なもの
 
-現在の Docker イメージ（`docker-compose/Dockerfile`）で、本計画の **P23 以外は実行できる**。
-次の演習は**追加が必要**である（P27 は Mac 側だけ）。
+現在の Docker イメージ（`docker-compose/Dockerfile`）と Mac 側のライブラリで、**全演習を実行できる**。
+次の演習のために、初めの環境から追加したものがある（P27 は Mac 側だけ）。
 
 | 演習 | 必要なもの | 追加方法 | 現在の状況 |
 |---|---|---|---|
-| P23 | ros2_control 一式 | `ros-jazzy-ros2-control` / `ros-jazzy-ros2-controllers` / `ros-jazzy-gz-ros2-control` | ❌ 未導入 |
-| P27（ホスト側） | ROS 非依存の bag 読み出しとグラフのライブラリ | ホストの `pyproject.toml` に `mcap` / `mcap-ros2-support` / `pandas` / `matplotlib`（テスト用に `pytest`）を追加 | ❌ 未導入 |
+| P23 | ros2_control 一式 | `ros-jazzy-ros2-control` / `ros-jazzy-ros2-controllers` / `ros-jazzy-gz-ros2-control` | ✅ Dockerfile に追加済み |
+| P27（ホスト側） | ROS 非依存の bag 読み出しとグラフのライブラリ | ホストの `pyproject.toml` に `mcap` / `mcap-ros2-support` / `pandas` / `matplotlib`（テスト用に `pytest`）を追加 | ✅ `pyproject.toml` に追加済み |
 
-> Dockerfile は**まだ変更していない**。P23 に着手するときに、手順書（[P23](../lessons/P23_ros2_control.md)）のとおりに追加する。
+> P23 の分を追加する前に作ったイメージには入っていない。手順書（[P23](../lessons/P23_ros2_control.md)）のとおりに再ビルドする。
 > 追加されるパッケージのダウンロードは、検証時は約 5 MB だった。Dockerfile の**最後に行を足す**形なら、前の層のキャッシュを使える。
 > キャッシュが無いと、全体の再ビルド（20〜40 分）になる。
 >
@@ -954,3 +954,4 @@ S1 で CLI に慣れておくのはこのためである。
 | 2026-12-31 | 2.3 | P10 のつまずきどころを訂正。「使う側を再ビルドし忘れる」としていたが、Python のノードは再ビルドしなくても、起動し直せば新しい型を使うため |
 | 2027-01-01 | 2.4 | つまずきどころと到達確認を、手順書の作成で確かめた動作に合わせて訂正。P14：`--symlink-install` なら launch の編集に再ビルドは要らない。P16：`inertial` を省くと link が消え、床をすり抜けるのは `collision` を省いたとき。P18：終了コードが 0 になる条件。P12 の到達確認：クライアントが終わるだけではキャンセルされず、要求が必要であることを明記 |
 | 2027-01-01 | 2.5 | P21〜P27 のつまずきどころと 7 章を、手順書の作成で確かめた動作に合わせて訂正。P21：このブリッジは `/scan` を RELIABLE で送る。P22：`cv_bridge` は導入済み。P23：`use_sim_time` も要る。P24：TF が無いときは地図が出ないだけで、エラーは出ない。P25：初期位置は約 60 秒以内。P26：準備を待たないと断られる。P27：Mac 側に足すライブラリ名。P28 の「作るもの」は、巡回開始ボタンが P26 のプログラムを呼ぶのではなく、同じ地点を Nav2 に直接頼む形に改めた |
+| 2027-01-01 | 2.6 | 7 章を、P23 の ros2_control 一式と P27 の Mac 側のライブラリを追加した状態に更新 |
