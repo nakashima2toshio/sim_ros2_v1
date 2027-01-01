@@ -1,14 +1,11 @@
-"""P06・P10: 亀の位置をログに出し、自分の型でも配信するノード."""
+"""P06・P10・P11・P18: 亀の位置をログに出し、自分の型でも配信するノード."""
 
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from sim_interfaces.msg import TurtleStatus
+from sim_nodes_py.turtle_math import is_near_wall
 from turtlesim.msg import Pose
-
-# x か y がこの範囲を出たら、壁に近いとみなす。
-WALL_MIN = 1.0
-WALL_MAX = 10.0
 
 
 class PoseLogger(Node):
@@ -16,20 +13,18 @@ class PoseLogger(Node):
 
     def __init__(self):
         super().__init__('pose_logger')
-        self.publisher = self.create_publisher(
-            TurtleStatus, '/turtle1/status', 10)
+        # 名前空間が /turtle2 なら、担当は turtle2 になる。
+        self.turtle_name = self.get_namespace().strip('/')
+        self.publisher = self.create_publisher(TurtleStatus, 'status', 10)
         self.subscription = self.create_subscription(
-            Pose, '/turtle1/pose', self.on_pose, 10)
+            Pose, 'pose', self.on_pose, 10)
 
     def on_pose(self, pose):
         """届いた位置を配信して、ログに出す."""
-        near_wall = (
-            pose.x < WALL_MIN or pose.x > WALL_MAX
-            or pose.y < WALL_MIN or pose.y > WALL_MAX
-        )
+        near_wall = is_near_wall(pose.x, pose.y)
 
         status = TurtleStatus()
-        status.name = 'turtle1'
+        status.name = self.turtle_name
         status.x = pose.x
         status.y = pose.y
         status.near_wall = near_wall

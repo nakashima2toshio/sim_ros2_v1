@@ -1,4 +1,4 @@
-"""P06・P09: 亀に円を描かせるノード。速さはパラメータで変えられる."""
+"""P06・P09・P11・P18: 亀に円を描かせるノード。速さはパラメータで変えられる."""
 
 from geometry_msgs.msg import Twist
 from rcl_interfaces.msg import (
@@ -9,9 +9,7 @@ from rcl_interfaces.msg import (
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-
-# 最初の位置（5.54, 5.54）から描き始めて、画面に収まる円の半径。
-MAX_RADIUS = 2.5
+from sim_nodes_py.turtle_math import is_circle_ok, MAX_RADIUS
 
 
 class CircleDriver(Node):
@@ -43,7 +41,8 @@ class CircleDriver(Node):
         # 宣言のときにも呼ばれるので、2 つとも宣言した後に渡す。
         self.add_on_set_parameters_callback(self.check_parameters)
 
-        self.publisher = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
+        # 相対名なので、どの亀に送るかは起動するときの名前空間で決まる。
+        self.publisher = self.create_publisher(Twist, 'cmd_vel', 10)
         self.timer = self.create_timer(0.5, self.send_command)
 
     def send_command(self):
@@ -65,8 +64,7 @@ class CircleDriver(Node):
             elif param.name == 'angular_speed':
                 angular = param.value
 
-        # 半径は linear / angular。angular が 0 でも落ちないように、掛け算で比べる。
-        if linear > MAX_RADIUS * abs(angular):
+        if not is_circle_ok(linear, angular):
             return SetParametersResult(
                 successful=False,
                 reason=f'radius must be {MAX_RADIUS} or less',

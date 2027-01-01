@@ -45,7 +45,7 @@ agents と skills はここを参照する。同じ内容を他のファイル�
 
 | 場所 | 内容 | 状態 |
 |---|---|---|
-| `ros2_ws/src/` | 自作の ROS 2 パッケージ | P05〜P10 を作成済み（`sim_nodes_py`・`sim_interfaces`） |
+| `ros2_ws/src/` | 自作の ROS 2 パッケージ | P05〜P20 を作成済み（`sim_nodes_py`・`sim_interfaces`・`sim_bringup`・`sim_description`・`sim_gazebo`） |
 | `docs/` | 計画・環境・リファレンス | あり |
 | `lessons/` | 演習の手順書 | 全 28 演習を作成済み（一覧は [lessons/README.md](lessons/README.md)） |
 | `tools/` | ROS に依存しない解析ツール | P27 で作る（未作成） |

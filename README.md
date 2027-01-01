@@ -426,7 +426,7 @@ sim_ros2_v1/
 ├── lessons/                 # 演習の手順書（コマンドと期待される結果）
 ├── docker-compose/          # 実行環境（Dockerfile / compose / entrypoint）
 ├── scripts/                 # Mac 側で使う定型操作（up / sh / build / down / verify_env）
-├── ros2_ws/src/             # 自作の ROS 2 パッケージ（演習で増えていく。現在は P10 まで）
+├── ros2_ws/src/             # 自作の ROS 2 パッケージ（演習で増えていく。現在は P20 まで）
 ├── tools/                   # ROS に依存しない解析ツール（P27 で作成）※未作成
 ├── tests/                   # tools/ のテスト ※未作成
 ├── web/                     # Web アプリケーション（P28 で作成）※未作成
@@ -444,7 +444,7 @@ sim_ros2_v1/
 | GUI 表示 | 画面を出す仕組み（Xvfb・x11vnc・noVNC）の起動は実機で確認済み。turtlesim の表示は確認中 |
 | 学習計画 | 全 28 演習の一覧と詳細が完成（[docs/learning_plan.md](docs/learning_plan.md)） |
 | 手順書 | 全 28 演習（P01〜P28）を作成済み（[lessons/](lessons/README.md)） |
-| 自作パッケージ | P05〜P10 のプログラムを作成済み（`sim_nodes_py` のノード 7 つと、`sim_interfaces` の型 3 つ）。P11 以降は未着手 |
+| 自作パッケージ | P05〜P20 のプログラムを作成済み（`sim_nodes_py` のノード 16 個、`sim_interfaces` の型 3 つ、`sim_bringup`・`sim_description`・`sim_gazebo`）。P21 以降は未着手 |
 | 環境への追加が必要なもの | P23 の ros2_control 一式と、P27 で使う Mac 側の Python ライブラリ（[学習計画 7 章](docs/learning_plan.md#7-学習環境への追加が必要なもの)） |
 
 ---
@@ -487,3 +487,4 @@ sim_ros2_v1/
 | 2027-01-01 | P21〜P28 の手順書 8 本を追加（完成コードは載せていない）。全 28 演習の手順書がそろった。手順書の作成で確かめた動作に合わせ、学習計画（2.5 版）・開発ワークフロー・要点・セットアップガイド・トラブルシューティングと、P07 の説明も訂正。環境では `init: true`・`up.sh` のポート確認・`.gitignore` の `node_modules/` を追加 |
 | 2027-01-01 | 構成の一覧に、P28 で作る `web/` を追加 |
 | 2027-01-01 | P05〜P10 のプログラムを `ros2_ws/src/` に追加（`sim_nodes_py`・`sim_interfaces`）。手順書の条件と期待される結果に合うことを、コンテナで確認済み |
+| 2027-01-01 | P11〜P20 のプログラムを `ros2_ws/src/` に追加（`sim_nodes_py` のノード 9 つと単体テスト、`sim_bringup`・`sim_description`・`sim_gazebo`）。P11・P18 に合わせ、`circle_driver` と `pose_logger` も更新。手順書の条件と期待される結果に合うことを、コンテナで確認済み |
